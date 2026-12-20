@@ -1,0 +1,1997 @@
+<!doctype html>
+<html lang="hy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>ԴԱՄՐՉՈՆՑ ՏՈՀՄԱԾԱՌ</title>
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:#f5f3ec;
+    color:#173d35;
+    font:15px/1.45 'Segoe UI',Arial,sans-serif;
+    --g:#154d40;
+    --line:#dddcd1;
+    --muted:#586c63;
+    --ser:Georgia,'Times New Roman',serif;
+    --male:#2d7fb8;
+    --female:#d96690;
+  }
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{
+    cursor:pointer;
+    border:1px solid var(--line);
+    border-radius:9px;
+    padding:9px 14px;
+    background:#fffefa;
+    font-weight:550;
+    font-size:14px;
+    transition:background .15s,border-color .15s,color .15s;
+  }
+  button:hover{background:#eef2e9}
+  button:disabled{opacity:.5;cursor:default}
+  button:focus-visible,summary:focus-visible{outline:3px solid #c57545}
+  input,select,textarea{
+    width:100%;
+    min-width:0;
+    padding:12px;
+    border-radius:9px;
+    border:1px solid #c9cfc6;
+    background:#fffefa;
+  }
+  input:focus,select:focus,textarea:focus{outline:2px solid #408276;outline-offset:1px}
+  .primary{color:#fff;background:var(--g);border-color:var(--g)}
+  .primary:hover{background:#246652}
+  .danger{color:#9c2c1e;background:#fff5f4;border-color:#e8b8b2}
+  .danger:hover{background:#fde6e3}
+
+  header{border-bottom:1px solid #d9dacf;background:#fffdf8}
+  main,header>div,footer,.admin-bar-inner{width:min(1160px,92%);margin:auto}
+  .row,nav,.brand{display:flex;align-items:center;gap:10px}
+  .between{justify-content:space-between}
+  .bar{min-height:74px;flex-wrap:wrap;padding:8px 0}
+  .brand{font:bold clamp(18px,2.1vw,23px) var(--ser);letter-spacing:-.3px;line-height:1.15;color:#173d35;white-space:nowrap}
+  .brand svg{width:38px;height:38px;flex-shrink:0}
+
+  nav{flex-wrap:wrap;gap:6px}
+  nav button{background:transparent;border-color:transparent;font-size:14px;padding:8px 12px}
+  nav button:hover{background:#eef2e9}
+  nav button.tab-btn.active{background:#e7efe9;color:var(--g);border-color:#c9d8cf}
+  nav button.lock-btn{border-color:#d4dbd4;background:#f8f7f1;color:#4a5f56;font-size:13px;padding:7px 11px}
+  nav button.lock-btn:hover{background:#e9efe9;color:var(--g)}
+  nav button.lock-btn.is-admin{background:#e7efe9;border-color:#a8c6b8;color:var(--g)}
+  .nav-sep{width:1px;height:22px;background:#d9dacf;margin:0 3px}
+
+  /* Language Toggle Pill */
+  .lang-pill{
+    display:inline-flex;
+    align-items:center;
+    background:#eef1e8;
+    border:1px solid #c9d2c7;
+    border-radius:99px;
+    padding:2px;
+    gap:2px;
+    margin-left:2px;
+  }
+  .lang-pill button{
+    border:none;
+    border-radius:99px;
+    padding:5px 11px;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.4px;
+    background:transparent;
+    color:#4c6158;
+  }
+  .lang-pill button:hover{background:#e0e7dc}
+  .lang-pill button.active{background:var(--g);color:#fff}
+
+  /* Slim Admin Control Bar */
+  .admin-bar{
+    background:#143f35;
+    color:#f3f0e6;
+    border-bottom:1px solid #0d2d25;
+  }
+  .admin-bar-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    gap:10px;flex-wrap:wrap;padding:9px 0;
+  }
+  .admin-badge{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
+    color:#ffdf9c;padding:4px 10px;border-radius:99px;
+    background:rgba(255,223,156,0.14);border:1px solid rgba(255,223,156,0.32);
+  }
+  .admin-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .admin-actions button{
+    background:rgba(255,255,255,0.1);
+    color:#f7f5ed;
+    border:1px solid rgba(255,255,255,0.22);
+    padding:6px 12px;
+    font-size:13px;
+    border-radius:8px;
+  }
+  .admin-actions button:hover{background:rgba(255,255,255,0.2)}
+  .admin-actions button.adm-primary{
+    background:#ffdf9c;color:#143d34;border-color:#ffdf9c;font-weight:700;
+  }
+  .admin-actions button.adm-primary:hover{background:#ffe8b8}
+  .admin-actions button.adm-exit{
+    background:transparent;border-color:rgba(255,180,170,0.45);color:#ffd2cc;
+  }
+  .admin-actions button.adm-exit:hover{background:rgba(255,120,100,0.18)}
+
+  h1,h2,h3,p{margin:0}
+  h1,h2,h3{font-family:var(--ser);font-weight:normal;line-height:1.14}
+  h1{font-size:clamp(32px,3.8vw,50px);letter-spacing:-1px}
+  h2{font-size:27px;letter-spacing:-.5px}
+
+  .intro{padding:28px 0 20px;align-items:flex-end;flex-wrap:wrap;gap:12px}
+  .intro p{color:var(--muted);margin-top:8px;font-size:16px}
+  .source{color:#586b60;max-width:100%;font-size:14px;overflow-wrap:anywhere;padding:6px 0}
+  .source:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#52836d;margin-right:8px}
+
+  /* Picker Card */
+  #picker{
+    position:relative;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr)) auto;
+    gap:15px;
+    align-items:end;
+    padding:21px;
+    background:#fffefa;
+    border:1px solid var(--line);
+    border-radius:17px;
+    z-index:5;
+  }
+  .pick{position:relative;min-width:0}
+  .pick label,dialog label{display:block;font-size:13px;margin:0 0 7px;font-weight:600}
+  .dot{display:inline-block;border-radius:50%;background:var(--c);width:10px;height:10px;margin-right:7px}
+  .pick input{height:48px;font-size:16px;padding-right:35px;text-overflow:ellipsis}
+  .clear{
+    position:absolute;bottom:4px;right:2px;font-weight:400;font-size:21px;
+    padding:4px 10px;background:transparent;border:none;color:#74827b;
+  }
+  .clear:hover{background:transparent;color:#173d35}
+  .go{height:48px;padding:0 22px;white-space:nowrap}
+
+  .options{
+    position:absolute;top:calc(100% + 5px);width:max(100%,280px);left:0;
+    max-height:305px;overflow:auto;background:#fffefa;
+    box-shadow:0 14px 38px #173d3526;border-radius:10px;
+    border:1px solid var(--line);z-index:10;
+  }
+  .options:empty{display:none}
+  .options button{border:none;width:100%;border-radius:0;text-align:left;padding:10px 13px;display:block;overflow-wrap:anywhere}
+  .options button.hot,.options button:hover{background:#e5eee5}
+  .options small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+  .options p{padding:15px;color:var(--muted)}
+
+  /* Result Card */
+  .result{
+    display:grid;
+    grid-template-columns:1.09fr 1fr;
+    margin:20px 0 16px;
+    border-radius:19px;
+    overflow:hidden;
+    border:1px solid var(--line);
+    background:#fffefa;
+  }
+  .graph{
+    position:relative;
+    background:radial-gradient(ellipse at center,#205748,#103d34);
+    color:#f9f5e8;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding:25px 27px 21px;
+  }
+  .graph>svg{width:100%;display:block;margin:0 auto;max-width:520px;overflow:visible}
+  .over{font-size:11px;text-transform:uppercase;letter-spacing:1.8px;font-weight:bold;color:#cfdbcb}
+  .common{border-top:1px solid #ffffff3d;text-align:center;padding-top:14px}
+  .common strong{display:block;font:24px var(--ser);color:#ffdf9c;margin-top:6px;overflow-wrap:anywhere}
+  .common small{display:block;margin-top:7px;color:#d4e1d6}
+
+  .pairs{padding:25px 28px 12px;min-width:0}
+  .pair{padding:18px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+  .pair:last-child{border:0}
+  .pair h3{font-size:21px;margin:7px 0}
+  .pair summary{cursor:pointer;list-style:none}
+  .pair summary::-webkit-details-marker{display:none}
+  .pair summary:after{content:'+';float:right;font-size:21px;color:#678275;margin-top:-4px}
+  .pair[open] summary:after{content:'−'}
+  .names{font-weight:600;font-size:14px}
+  .names i{font-weight:400;margin:0 10px;color:#9a9a87;font-style:normal}
+  .trail{font-size:14px;color:#51685e;line-height:1.7}
+  .pair[open] .more{background:#f5f4ed;border-radius:8px;padding:12px;margin-top:9px;font-size:14px}
+  .aff-tag{
+    display:inline-block;font-size:11px;font-family:'Segoe UI',Arial,sans-serif;font-weight:600;
+    padding:2px 8px;border-radius:99px;background:#f5ead6;color:#8c521e;margin-left:8px;vertical-align:middle;
+  }
+
+  .help,footer{font-size:13px;color:var(--muted)}
+  .help{padding:3px 3px 14px}
+  footer{border-top:1px solid var(--line);padding:16px 0 30px;margin-top:16px;flex-wrap:wrap;gap:12px}
+  .plain{border:0;padding:3px 6px;background:transparent;font-size:13px;text-decoration:underline;text-underline-offset:4px}
+  .err{color:#9c3823;font-weight:600;padding:8px 0 10px}
+  .err.ok{color:#154d40}
+  .err:empty{display:none;padding:0}
+  .panel{padding:25px;background:#fffefa;border:1px solid var(--line);border-radius:14px;margin:20px 0}
+  .panel p{margin:12px 0 0;color:var(--muted)}
+
+  /* Interactive Tree Tab */
+  .tree-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    background:#fffefa;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px;
+  }
+  .tree-search{position:relative;flex:1 1 280px;max-width:420px}
+  .tree-search input{height:42px;padding-right:34px;font-size:14px}
+  .tree-btns{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .tree-btns button{height:40px;padding:0 13px;font-size:13px}
+  .tree-stage{
+    position:relative;width:100%;height:min(72vh,680px);min-height:430px;
+    background:radial-gradient(circle at 20% 20%,#fffefb,#f1eee4);
+    border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    cursor:grab;touch-action:none;user-select:none;
+  }
+  .tree-stage.dragging{cursor:grabbing}
+  .tree-stage svg{width:100%;height:100%;display:block}
+  .tree-legend{
+    position:absolute;left:14px;bottom:14px;display:flex;gap:12px;flex-wrap:wrap;
+    background:rgba(255,254,250,0.93);border:1px solid var(--line);border-radius:10px;
+    padding:7px 12px;font-size:12px;color:var(--muted);pointer-events:none;
+  }
+  .leg-item{display:inline-flex;align-items:center;gap:6px}
+  .leg-dot{width:10px;height:10px;border-radius:3px;border:2px solid;background:#fffefa}
+  .node-card{cursor:pointer}
+  .node-card .card-bg{transition:fill .15s,filter .15s}
+  .node-card.sex-M:hover .card-bg{fill:#eef6fc;filter:drop-shadow(0 5px 12px rgba(45,127,184,0.22))}
+  .node-card.sex-F:hover .card-bg{fill:#fdf0f5;filter:drop-shadow(0 5px 12px rgba(217,102,144,0.22))}
+  .node-card.sex-U:hover .card-bg{fill:#f4f6f5;filter:drop-shadow(0 5px 12px rgba(138,150,145,0.22))}
+  .node-card.highlight .card-bg{stroke-width:3.2;filter:drop-shadow(0 0 12px rgba(197,143,85,0.55))}
+  .card-add-tab{cursor:pointer}
+  .card-add-tab path{fill:#f4f2ea;stroke:#bfc6be;stroke-width:1.3;transition:fill .15s,stroke .15s}
+  .card-add-tab text{fill:#465c53;font-size:15px;font-weight:700;pointer-events:none;transition:fill .15s}
+  .card-add-tab:hover path{fill:#154d40;stroke:#154d40}
+  .card-add-tab:hover text{fill:#ffffff}
+  .fo-card{
+    box-sizing:border-box;width:100%;height:100%;overflow:hidden;
+    padding:8px 12px 8px 18px;display:flex;flex-direction:column;justify-content:center;
+    pointer-events:none;font-family:'Segoe UI',Arial,sans-serif;
+  }
+  .fo-name{
+    font-size:13px;font-weight:600;color:#173d35;line-height:1.22;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+    overflow:hidden;text-overflow:ellipsis;word-break:break-word;
+  }
+  .fo-sub{
+    font-size:11px;color:#586c63;line-height:1.25;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px;
+  }
+
+  /* Directory Tab (Tab 3: All People) */
+  .dir-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    background:#fffefa;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px;
+  }
+  .dir-search{position:relative;flex:1 1 260px;max-width:420px}
+  .dir-search input{height:42px;padding-right:34px;font-size:14px}
+  .dir-filters{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .dir-filters button{height:38px;padding:0 13px;font-size:13px;border-radius:99px}
+  .dir-filters button.active{background:var(--g);color:#fff;border-color:var(--g)}
+  .dir-stats{font-size:13px;color:var(--muted);margin-bottom:12px}
+  .dir-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(270px,1fr));
+    gap:12px;
+  }
+  .dir-card{
+    display:flex;flex-direction:column;justify-content:center;gap:4px;
+    text-align:left;width:100%;
+    background:#fffefa;border:1px solid var(--line);border-left:5px solid #8a9691;
+    border-radius:12px;padding:13px 15px;
+    transition:transform .12s,box-shadow .15s,background .15s;
+  }
+  .dir-card.sex-M{border-left-color:var(--male)}
+  .dir-card.sex-F{border-left-color:var(--female)}
+  .dir-card.sex-M:hover{background:#eef6fc;box-shadow:0 6px 18px rgba(45,127,184,0.13);transform:translateY(-1px)}
+  .dir-card.sex-F:hover{background:#fdf0f5;box-shadow:0 6px 18px rgba(217,102,144,0.13);transform:translateY(-1px)}
+  .dir-card-name{font-size:15px;font-weight:600;color:#173d35;line-height:1.25}
+  .dir-card-alt{font-size:12.5px;color:var(--muted)}
+  .dir-card-meta{font-size:12px;color:#6a7b73;margin-top:2px}
+
+  .sex-pill{
+    display:inline-flex;align-items:center;gap:6px;padding:2px 9px;
+    border-radius:99px;font-size:12px;font-weight:600;vertical-align:middle;
+  }
+  .sex-pill.sex-M{background:#eaf4fb;color:#1f6494;border:1px solid #b8d9f0}
+  .sex-pill.sex-F{background:#fdf0f5;color:#b54771;border:1px solid #f2bfd2}
+  .sex-pill.sex-U{background:#f0f2f1;color:#586661;border:1px solid #cfd6d3}
+
+  /* Dialogs */
+  dialog{
+    color:#173d35;background:#fffefa;border:1px solid var(--line);
+    border-radius:18px;width:min(92%,540px);padding:25px;max-height:90dvh;
+  }
+  dialog::backdrop{background:#092b26aa}
+  dialog p{margin:12px 0}
+  dialog input,dialog select,dialog textarea{margin-bottom:10px}
+  dialog label{margin-bottom:3px}
+  dialog .row>*{min-width:0}
+  .group{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .chip{padding:5px 10px;font-size:13px;border-radius:99px;background:#f5f3ec;border:1px solid var(--line)}
+  .chip:hover{background:#e5eee5}
+  .dlg-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+  .confirm-box{
+    margin-top:12px;padding:12px 14px;border-radius:10px;
+    background:#fff4f2;border:1px solid #ecc2bc;
+  }
+  .confirm-box p{margin:0 0 10px;font-size:13.5px;color:#8a2a1e;font-weight:600}
+  .ged-box{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .ged-card{
+    border:1px solid var(--line);border-radius:12px;padding:16px;background:#f9f8f2;
+    display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+  }
+  .ged-card h3{font-size:18px}
+  .ged-card p{margin:0;font-size:13px;color:var(--muted)}
+
+  /* MyHeritage-style Visual "+ Add Relative" Overlay */
+  .rel-overlay{
+    position:fixed;inset:0;z-index:100;
+    background:rgba(22,26,25,0.82);
+    backdrop-filter:blur(3px);
+    display:flex;flex-direction:column;
+    overflow:auto;
+    padding:16px;
+  }
+  .rel-topbar{
+    width:min(960px,100%);margin:0 auto 12px;
+    display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    background:rgba(255,254,250,0.96);
+    border:1px solid var(--line);border-radius:14px;padding:10px 14px;
+    box-shadow:0 12px 32px rgba(0,0,0,0.32);
+    position:relative;z-index:12;
+  }
+  .rel-switcher{position:relative;flex:1 1 260px;max-width:380px}
+  .rel-switcher input{height:40px;font-size:14px;padding-right:32px}
+  .rel-top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .rel-close{
+    width:38px;height:38px;padding:0;border-radius:99px;
+    font-size:22px;line-height:1;display:inline-flex;align-items:center;justify-content:center;
+    background:#f2f0e8;border-color:#d4d3c7;
+  }
+  .rel-stage-wrap{
+    flex:1;display:flex;align-items:center;justify-content:center;
+    padding:12px 0 28px;
+  }
+  .rel-stage{
+    position:relative;
+    width:min(920px,100%);
+    display:grid;
+    grid-template-columns:minmax(210px,245px) minmax(240px,285px) minmax(220px,265px);
+    grid-template-rows:auto auto auto;
+    column-gap:44px;row-gap:38px;
+    align-items:center;justify-content:center;
+  }
+  .rel-lines{
+    position:absolute;inset:0;width:100%;height:100%;
+    pointer-events:none;overflow:visible;z-index:1;
+  }
+  .rel-top-row{
+    grid-column:1 / 4;grid-row:1;
+    display:flex;justify-content:center;gap:24px;flex-wrap:wrap;
+    position:relative;z-index:2;
+  }
+  .rel-left-col{
+    grid-column:1;grid-row:2;
+    display:flex;flex-direction:column;gap:22px;
+    position:relative;z-index:2;
+  }
+  .rel-center-col{
+    grid-column:2;grid-row:2;
+    display:flex;justify-content:center;
+    position:relative;z-index:3;
+  }
+  .rel-right-col{
+    grid-column:3;grid-row:2;
+    display:flex;justify-content:center;
+    position:relative;z-index:2;
+  }
+  .rel-bottom-row{
+    grid-column:1 / 4;grid-row:3;
+    display:flex;justify-content:center;gap:28px;flex-wrap:wrap;
+    position:relative;z-index:2;
+  }
+  .rel-card{
+    display:flex;align-items:center;gap:12px;
+    background:#ffffff;color:#172622;
+    border:2.5px solid #cfd6d2;
+    border-radius:14px;
+    padding:12px 15px;
+    text-align:left;
+    width:100%;max-width:255px;min-height:76px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.28);
+    transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
+  }
+  .rel-card.male{border-color:#22b8e6}
+  .rel-card.female{border-color:#f07a9b}
+  .rel-card.action{cursor:pointer}
+  .rel-card.action:hover{transform:translateY(-3px);background:#ffffff}
+  .rel-card.action.male:hover{box-shadow:0 12px 28px rgba(34,184,230,0.38)}
+  .rel-card.action.female:hover{box-shadow:0 12px 28px rgba(240,122,155,0.38)}
+  .rel-card.center{
+    max-width:285px;min-height:112px;padding:15px 18px;
+    border-width:3px;cursor:default;
+    box-shadow:0 0 0 4px rgba(255,255,255,0.14),0 16px 40px rgba(0,0,0,0.45);
+  }
+  .rel-card.center.male{border-color:#22b8e6;box-shadow:0 0 22px rgba(34,184,230,0.42),0 16px 38px rgba(0,0,0,0.45)}
+  .rel-card.center.female{border-color:#f07a9b;box-shadow:0 0 22px rgba(240,122,155,0.42),0 16px 38px rgba(0,0,0,0.45)}
+  .rel-avatar{
+    width:46px;height:46px;border-radius:50%;flex-shrink:0;
+    background:#f1f3f2;border:1.5px solid #d5dbd8;
+    display:flex;align-items:center;justify-content:center;overflow:hidden;
+  }
+  .rel-card.center .rel-avatar{width:62px;height:62px}
+  .rel-avatar svg{width:100%;height:100%;display:block}
+  .rel-info{min-width:0;flex:1}
+  .rel-title{font-size:15px;font-weight:700;line-height:1.25;color:#14221e;word-break:break-word}
+  .rel-card.center .rel-title{font-size:17px}
+  .rel-sub{font-size:12px;color:#62726c;margin-top:3px;line-height:1.3}
+  [hidden]{display:none!important}
+
+  @media(max-width:940px){
+    #picker{grid-template-columns:1fr 1fr}
+    .result{grid-template-columns:1fr}
+    .graph{padding:20px 16px}
+    .pairs{padding:20px}
+    .pair h3{font-size:19px}
+    .intro{padding:22px 0 14px}
+    .nav-sep{display:none}
+  }
+  @media(max-width:740px){
+    .brand{font-size:18px;white-space:normal}
+    .brand svg{width:30px;height:30px}
+    nav{width:100%;justify-content:flex-start}
+    nav button{font-size:13px;padding:7px 9px}
+    #picker{grid-template-columns:1fr;padding:14px;gap:10px}
+    .pick label{margin-bottom:3px}
+    .pick input{height:43px}
+    .graph{padding:20px 12px}
+    .graph>svg{max-width:430px}
+    .options{width:100%}
+    .group,.ged-box{grid-template-columns:1fr}
+    .clear{bottom:1px}
+    dialog{padding:16px}
+    .tree-stage{height:64vh;min-height:360px}
+    .rel-stage{grid-template-columns:1fr;row-gap:16px;column-gap:0}
+    .rel-top-row,.rel-left-col,.rel-center-col,.rel-right-col,.rel-bottom-row{grid-column:1;grid-row:auto}
+    .rel-left-col{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:12px}
+    .rel-top-row,.rel-bottom-row{gap:12px}
+    .rel-card,.rel-card.center{max-width:100%}
+    .rel-lines{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar row between">
+    <div class="brand">
+      <svg viewBox="0 0 48 48" fill="none" stroke="#145044" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+        <path d="M24 4Q9 16 24 28Q39 16 24 4ZM24 34Q23 16 5 16Q4 31 24 34ZM24 34Q25 16 43 16Q44 31 24 34ZM24 25V43M12 40Q24 46 36 40"/>
+        <circle cx="24" cy="17" r="3" fill="#c48140" stroke="none"/>
+      </svg>
+      <span id="brand-name">ԴԱՄՐՉՈՆՑ ՏՈՀՄԱԾԱՌ</span>
+    </div>
+    <nav>
+      <button id="tab-search" class="tab-btn active">Ազգակցություն</button>
+      <button id="tab-tree" class="tab-btn">Տոհմածառ</button>
+      <button id="tab-dir" class="tab-btn">Բոլորը</button>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <button id="admin-btn" class="lock-btn" type="button">🔒 Ադմին</button>
+      <div class="lang-pill" role="group" aria-label="Language">
+        <button id="lang-hy" class="active" type="button">ՀԱՅ</button>
+        <button id="lang-ru" type="button">РУ</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- SLIM ADMIN CONTROL BAR (VISIBLE ONLY IN ADMIN MODE) -->
+<div id="admin-bar" class="admin-bar" hidden>
+  <div class="admin-bar-inner">
+    <span class="admin-badge" id="adm-badge">★ Ադմինի ռեժիմ</span>
+    <div class="admin-actions">
+      <button id="adm-add" class="adm-primary" type="button">＋ Ավելացնել</button>
+      <button id="adm-gedcom" type="button">GEDCOM</button>
+      <button id="adm-save" type="button">Պահպանել HTML</button>
+      <button id="adm-pass" type="button">Գաղտնաբառ</button>
+      <button id="adm-exit" class="adm-exit" type="button">Դուրս գալ</button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="intro row between">
+    <div>
+      <h1 id="page-h1">Ո՞վ ում Բարեկամն է</h1>
+      <p id="page-sub"></p>
+    </div>
+    <div class="source" id="src"></div>
+  </div>
+
+  <div class="err" id="alert" role="status"></div>
+
+  <!-- TAB 1: RELATIONSHIP FINDER (DEFAULT) -->
+  <section id="view-search">
+    <div id="picker">
+      <button id="calc" class="go primary"></button>
+    </div>
+    <div id="result" aria-live="polite"></div>
+    <p class="help" id="help-note"></p>
+  </section>
+
+  <!-- TAB 2: INTERACTIVE FAMILY TREE -->
+  <section id="view-tree" hidden>
+    <div class="tree-bar">
+      <div class="tree-search">
+        <input id="tree-q" autocomplete="off">
+        <button id="tree-q-clear" class="clear" aria-label="Clear" style="bottom:3px">×</button>
+        <div id="tree-opts" class="options"></div>
+      </div>
+      <div class="tree-btns">
+        <button id="zoom-in" aria-label="Zoom in">＋</button>
+        <button id="zoom-out" aria-label="Zoom out">−</button>
+        <button id="zoom-reset">100%</button>
+        <button id="zoom-fit"></button>
+      </div>
+    </div>
+    <div id="tree-stage" class="tree-stage">
+      <svg id="tree-svg" role="img" aria-label="Family Tree"><g id="tree-vp"></g></svg>
+      <div class="tree-legend" id="tree-legend"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: ALL PEOPLE DIRECTORY -->
+  <section id="view-dir" hidden>
+    <div class="dir-bar">
+      <div class="dir-search">
+        <input id="dir-q" autocomplete="off">
+        <button id="dir-q-clear" class="clear" aria-label="Clear" style="bottom:3px">×</button>
+      </div>
+      <div class="dir-filters" role="group">
+        <button id="flt-all" class="active" type="button"></button>
+        <button id="flt-M" type="button"></button>
+        <button id="flt-F" type="button"></button>
+      </div>
+    </div>
+    <div id="dir-stats" class="dir-stats"></div>
+    <div id="dir-grid" class="dir-grid"></div>
+  </section>
+</main>
+
+<footer class="row between">
+  <span id="footer-note"></span>
+  <div class="row">
+    <button class="plain" id="how"></button>
+    <button class="plain" id="footer-admin"></button>
+  </div>
+</footer>
+
+<input id="file" type="file" accept=".ged,.gedcom,.txt" hidden>
+<div id="add-rel-overlay" class="rel-overlay" hidden role="dialog" aria-modal="true"></div>
+<dialog id="dlg"></dialog>
+
+<script type="application/json" id="seed">{"lang":"hy","source":"ԴԱՄՐՉՈՆՑ ՏՈՀՄԱԾԱՌ","passHash":"","ids":[47,13,54],"data":[{"name":"Арутюн","nameHy":"Հարություն","sex":"M","par":[],"mates":[1],"date":"","aka":"Harutyun","bio":""},{"name":"Супруга Арутюна","nameHy":"Հարությունի կինը","sex":"F","par":[],"mates":[0],"date":"","aka":"Wife of Harutyun","bio":""},{"name":"Аракел","nameHy":"Առաքել","sex":"M","par":[0,1],"mates":[3],"date":"","aka":"Araqel","bio":""},{"name":"Супруга Аракела","nameHy":"Առաքելի կինը","sex":"F","par":[],"mates":[2],"date":"","aka":"Wife of Araqel","bio":""},{"name":"Григор Аракелович Арутюнян","nameHy":"Գրիգոր Առաքելի Հարությունյան","sex":"M","par":[2,3],"mates":[5],"date":"1798–1882","aka":"Grigor Araqeli Harutyunyan","bio":""},{"name":"Тариф Байлар Бегларян","nameHy":"Թարիֆ Բայլար Բեգլարյան","sex":"F","par":[],"mates":[4],"date":"","aka":"Tarif Baylar Beglaryan","bio":""},{"name":"Казар Григорович Аракелян","nameHy":"Ղազար Գրիգորի Առաքելյան","sex":"M","par":[4,5],"mates":[7],"date":"","aka":"Ghazar Grigori Araqelyan","bio":""},{"name":"Егсо Григорян","nameHy":"Եղսո Գրիգորյան","sex":"F","par":[],"mates":[6],"date":"","aka":"Eghso Grigoryan","bio":""},{"name":"Григор Сардарян","nameHy":"Գրիգոր Սարդարյան","sex":"M","par":[],"mates":[],"date":"","aka":"Grigor Sardaryan","bio":""},{"name":"Мисак Григорян","nameHy":"Միսակ Գրիգորյան","sex":"M","par":[6,7],"mates":[10],"date":"1888","aka":"Misak Grigoryan","bio":""},{"name":"Тамара Сардарян","nameHy":"Թամարա Սարդարյան","sex":"F","par":[8],"mates":[9],"date":"","aka":"Tamara Sardaryan","bio":""},{"name":"Азат Мкртчян","nameHy":"Ազատ Մկրտչյան","sex":"M","par":[],"mates":[12],"date":"","aka":"Azat Mkrtchyan","bio":""},{"name":"Катерина Мкртчян","nameHy":"Կատերինա Մկրտչյան","sex":"F","par":[],"mates":[11],"date":"","aka":"Katerina Mkrtchyan","bio":""},{"name":"Андраник Казарян","nameHy":"Անդրանիկ Ղազարյան","sex":"M","par":[9,10],"mates":[],"date":"1920","aka":"Andranik Ghazaryan","bio":""},{"name":"Седрак Григорян","nameHy":"Սեդրակ Գրիգորյան","sex":"M","par":[9,10],"mates":[15],"date":"","aka":"Sedrak Grigoryan","bio":""},{"name":"Айкандухт","nameHy":"Հայկանդուխտ","sex":"F","par":[],"mates":[14],"date":"","aka":"Haykandukht","bio":""},{"name":"Грачья Григорян","nameHy":"Հրաչյա Գրիգորյան","sex":"M","par":[9,10],"mates":[17],"date":"","aka":"Hrachya Grigoryan","bio":""},{"name":"Агавни","nameHy":"Աղավնի","sex":"F","par":[],"mates":[16],"date":"","aka":"Aghavni","bio":""},{"name":"Гриша Григорян","nameHy":"Գրիշա Գրիգորյան","sex":"M","par":[9,10],"mates":[19],"date":"","aka":"Grisha Grigoryan","bio":""},{"name":"Эмма","nameHy":"Էմմա","sex":"F","par":[],"mates":[18],"date":"","aka":"Emma","bio":""},{"name":"Виктория Григорян","nameHy":"Վիկտորիա Գրիգորյան","sex":"F","par":[9,10],"mates":[],"date":"","aka":"Viktoria Grigoryan","bio":""},{"name":"Асмик","nameHy":"Հասմիկ","sex":"F","par":[],"mates":[22],"date":"","aka":"Hasmik","bio":""},{"name":"Агаси Григорян","nameHy":"Աղասի Գրիգորյան","sex":"M","par":[9,10],"mates":[21],"date":"","aka":"Aghasi Grigoryan","bio":""},{"name":"Тагуи Хачатрян","nameHy":"Թագուհի Խաչատրյան","sex":"F","par":[9,10],"mates":[24],"date":"","aka":"Taguhi Khachatryan","bio":""},{"name":"Хачик Хачатрян","nameHy":"Խաչիկ Խաչատրյան","sex":"M","par":[],"mates":[23],"date":"","aka":"Khachik Khachatryan","bio":""},{"name":"Анаит Григорян","nameHy":"Անահիտ Գրիգորյան","sex":"F","par":[9,10],"mates":[26],"date":"","aka":"Anahit Grigoryan","bio":""},{"name":"Паргев Арутюнян","nameHy":"Պարգև Հարությունյան","sex":"M","par":[],"mates":[25],"date":"","aka":"Pargev Harutyunyan","bio":""},{"name":"Азарапет Пушкин Казарян","nameHy":"Հազարապետ Պուշկին Ղազարյան","sex":"M","par":[9,10],"mates":[28],"date":"","aka":"Hazarapet Pushkin Ghazaryan","bio":""},{"name":"Перчануш Мкртчян","nameHy":"Պերճանուշ Մկրտչյան","sex":"F","par":[11,12],"mates":[27],"date":"","aka":"Perchanush Mkrtchyan","bio":""},{"name":"Смбат","nameHy":"Սմբատ","sex":"M","par":[14,15],"mates":[30],"date":"","aka":"Smbat","bio":""},{"name":"Маро","nameHy":"Մարո","sex":"F","par":[],"mates":[29],"date":"","aka":"Maro","bio":""},{"name":"Седа","nameHy":"Սեդա","sex":"F","par":[14,15],"mates":[32],"date":"","aka":"Seda","bio":""},{"name":"Согомон","nameHy":"Սողոմոն","sex":"M","par":[],"mates":[31],"date":"","aka":"Soghomon","bio":""},{"name":"Ашот","nameHy":"Աշոտ","sex":"M","par":[14,15],"mates":[34],"date":"","aka":"Ashot","bio":""},{"name":"Аида","nameHy":"Աիդա","sex":"F","par":[],"mates":[33],"date":"","aka":"Aida","bio":""},{"name":"Сисак","nameHy":"Սիսակ","sex":"M","par":[14,15],"mates":[36],"date":"","aka":"Sisak","bio":""},{"name":"Карине","nameHy":"Կարինե","sex":"F","par":[],"mates":[35],"date":"","aka":"Karine","bio":""},{"name":"Айк","nameHy":"Հայկ","sex":"M","par":[16,17],"mates":[38],"date":"","aka":"Hayk","bio":""},{"name":"Карине","nameHy":"Կարինե","sex":"F","par":[],"mates":[37],"date":"","aka":"Karine","bio":""},{"name":"Егише","nameHy":"Եղիշե","sex":"M","par":[16,17],"mates":[40],"date":"","aka":"Eghishe","bio":""},{"name":"Нуне","nameHy":"Նունե","sex":"F","par":[],"mates":[39],"date":"","aka":"Nune","bio":""},{"name":"Арам","nameHy":"Արամ","sex":"M","par":[16,17],"mates":[42],"date":"","aka":"Aram","bio":""},{"name":"Анна","nameHy":"Աննա","sex":"F","par":[],"mates":[41],"date":"","aka":"Anna","bio":""},{"name":"Жирайр","nameHy":"Ժիրայր","sex":"M","par":[18,19],"mates":[44],"date":"","aka":"Jirayr","bio":""},{"name":"Айкуш","nameHy":"Հայկուշ","sex":"F","par":[],"mates":[43],"date":"","aka":"Haykush","bio":""},{"name":"Айкуш Шагинян","nameHy":"Հայկուշ Շահինյան","sex":"F","par":[27,28],"mates":[46],"date":"","aka":"Haykush Shahinyan","bio":""},{"name":"Вазген Шагинян","nameHy":"Վազգեն Շահինյան","sex":"M","par":[],"mates":[45],"date":"","aka":"Vazgen Shahinyan","bio":""},{"name":"Унан Казарян","nameHy":"Հունան Ղազարյան","sex":"M","par":[27,28],"mates":[48],"date":"","aka":"Hunan Ghazaryan","bio":""},{"name":"Армине Хачатрян","nameHy":"Արմինե Խաչատրյան","sex":"F","par":[],"mates":[47],"date":"","aka":"Armine Khachatryan","bio":""},{"name":"Гоар Бегларян","nameHy":"Գոհար Բեգլարյան","sex":"F","par":[27,28],"mates":[50],"date":"","aka":"Gohar Beglaryan","bio":""},{"name":"Ашот Бадалян","nameHy":"Աշոտ Բադալյան","sex":"M","par":[],"mates":[49],"date":"","aka":"Ashot Badalyan","bio":""},{"name":"Маргарита Шагинян","nameHy":"Մարգարիտա Շահինյան","sex":"F","par":[45,46],"mates":[],"date":"","aka":"Margarita Shahinyan","bio":""},{"name":"Нарек Шагинян","nameHy":"Նարեկ Շահինյան","sex":"M","par":[45,46],"mates":[],"date":"","aka":"Narek Shahinyan","bio":""},{"name":"Арсен Казарян","nameHy":"Արսեն Ղազարյան","sex":"M","par":[47,48],"mates":[],"date":"","aka":"Arsen Ghazaryan","bio":""},{"name":"Татевик Казарян","nameHy":"Տաթևիկ Ղազարյան","sex":"F","par":[47,48],"mates":[],"date":"","aka":"Tatevik Ghazaryan","bio":""},{"name":"Анна Бадалян","nameHy":"Աննա Բադալյան","sex":"F","par":[49,50],"mates":[],"date":"","aka":"Anna Badalyan","bio":""},{"name":"Лилит Бадалян","nameHy":"Լիլիթ Բադալյան","sex":"F","par":[49,50],"mates":[],"date":"","aka":"Lilit Badalyan","bio":""}]}</script>
+
+<script>
+'use strict';
+
+/* =========================================================
+   PURE-JS SHA-256 (WORKS OFFLINE ON file:// WITHOUT crypto.subtle)
+   ========================================================= */
+function sha256(str){
+  const bytes=new TextEncoder().encode(str);
+  const K=[
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ];
+  let H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const bitLen=bytes.length*8;
+  const padLen=(((bytes.length+9+63)>>6)<<6);
+  const buf=new Uint8Array(padLen);
+  buf.set(bytes);
+  buf[bytes.length]=0x80;
+  const dv=new DataView(buf.buffer);
+  dv.setUint32(padLen-8,Math.floor(bitLen/0x100000000),false);
+  dv.setUint32(padLen-4,bitLen>>>0,false);
+  const W=new Uint32Array(64);
+  const rotr=(x,n)=>(x>>>n)|(x<<(32-n));
+  for(let off=0;off<padLen;off+=64){
+    for(let i=0;i<16;i++)W[i]=dv.getUint32(off+i*4,false);
+    for(let i=16;i<64;i++){
+      const s0=rotr(W[i-15],7)^rotr(W[i-15],18)^(W[i-15]>>>3);
+      const s1=rotr(W[i-2],17)^rotr(W[i-2],19)^(W[i-2]>>>10);
+      W[i]=(W[i-16]+s0+W[i-7]+s1)>>>0;
+    }
+    let [a,b,c,d,e,f,g,h]=H;
+    for(let i=0;i<64;i++){
+      const S1=rotr(e,6)^rotr(e,11)^rotr(e,25);
+      const ch=(e&f)^((~e)&g);
+      const t1=(h+S1+ch+K[i]+W[i])>>>0;
+      const S0=rotr(a,2)^rotr(a,13)^rotr(a,22);
+      const maj=(a&b)^(a&c)^(b&c);
+      const t2=(S0+maj)>>>0;
+      h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;
+    }
+    H=[(H[0]+a)>>>0,(H[1]+b)>>>0,(H[2]+c)>>>0,(H[3]+d)>>>0,(H[4]+e)>>>0,(H[5]+f)>>>0,(H[6]+g)>>>0,(H[7]+h)>>>0];
+  }
+  return H.map(x=>x.toString(16).padStart(8,'0')).join('');
+}
+
+const $=id=>document.getElementById(id),
+  esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
+  norm=s=>String(s??'').toLowerCase().replace(/ё/g,'е').replace(/[^\p{L}\p{N}]/gu,' ').replace(/\s+/g,' ').trim(),
+  colors=['#247563','#ae612c','#735690'],
+  pale=['#b5e5cc','#ffce91','#e7d4f6'];
+
+const I18N={
+  hy:{
+    docTitle:'ԴԱՄՐՉՈՆՑ ՏՈՀՄԱԾԱՌ',
+    brand:'ԴԱՄՐՉՈՆՑ ՏՈՀՄԱԾԱՌ',
+    tabSearch:'Ազգակցություն',
+    tabTree:'Տոհմածառ',
+    tabDir:'Բոլորը',
+    adminBtn:'🔒 Ադմին',
+    adminBtnActive:'🔓 Ադմին',
+    adminBadge:'★ Ադմինի ռեժիմ',
+    add:'＋ Ավելացնել',
+    gedcom:'GEDCOM',
+    save:'Պահպանել HTML',
+    passBtn:'Գաղտնաբառ',
+    exitBtn:'Դուրս գալ',
+    h1Search:'Ո՞վ ում Բարեկամն է',
+    subSearch:'Ընտրիր երեք անձի տոհմածառից՝ բոլոր երեք կապերը տեսնելու համար (կամ երկուսին՝ զույգի համար)։',
+    h1Tree:'Դամրչոնց տոհմածառ',
+    subTree:'Սերունդների ինտերակտիվ սխեմա։ Սեղմիր ցանկացած անձի վրա՝ մանրամասները տեսնելու համար։',
+    h1Dir:'Բոլոր անձինք',
+    subDir:'Տոհմածառում գրանցված բոլոր անձանց ցանկը՝ արագ որոնմամբ և ֆիլտրով։',
+    peopleCount:n=>n+' անձ',
+    pickLabels:['Առաջին անձը','Երկրորդ անձը','Երրորդ անձը'],
+    pickPlaceholder:'Անուն, ազգանուն (հայ., ռուս., անգլ.)',
+    calcBtn:'Ցույց տալ կապը \u00A0→',
+    helpNote:'↑ սլաքը տանում է դեպի ծնող, ↓՝ դեպի զավակ, ↔՝ ամուսին։ Հաշվարկը հիմնված է ծառում գրանցված կապերի վրա։',
+    footerNote:'ԴԱՄՐՉՈՆՑ ՏՈՀՄԱԾԱՌ · Ինքնավար ընտանեկան արխիվ',
+    howBtn:'Ինչպես օգտվել',
+    schemeOver:'Ազգակցության սխեմա',
+    commonThreeOne:'Ընդհանուր նախնի',
+    commonThreeMany:'Ընդհանուր նախնիներ',
+    commonTwoOne:'Ընդհանուր նախնի',
+    commonTwoMany:'Ընդհանուր նախնիներ',
+    notFoundTree:'Ծառում չեն գտնվել',
+    roleHint:'Գծերի վրա նշված է զույգի առաջին անձի դերը',
+    familyLinks:'Կապերը ընտանիքում',
+    affTag:'ամուսնությամբ',
+    errPick:'Ընտրիր առնվազն երկու տարբեր անձի ցանկից (կամ երեքին՝ ամբողջական սխեմայի համար)։',
+    emptyTitle:'Ընտրիր մարդկանց ծառից',
+    emptyText:'Սկսիր գրել անունը վերևի դաշտերում։ Որոնումը հասկանում է հայերեն, ռուսերեն և անգլերեն։',
+    noMatches:'Համընկնում չկա։ Ստուգիր ուղղագրությունը։',
+    treePlaceholder:'Գտնել անձին ծառի վրա (հայերեն, ռուսերեն, անգլերեն)...',
+    dirPlaceholder:'Որոնել անուն, ազգանուն, տարի (հայ., ռուս., անգլ.)...',
+    fitBtn:'Տեղավորել ամբողջը',
+    fltAll:'Բոլորը',fltM:'Տղամարդիկ',fltF:'Կանայք',
+    dirStats:(shown,total,m,f)=>`Ցուցադրված է ${shown} / ${total} անձ (տղամարդ՝ ${m}, կին՝ ${f})`,
+    legMale:'Տղամարդիկ',
+    legFemale:'Կանայք',
+    legMarriage:'Ամուսնություն',
+    legClick:'Սեղմիր անձի վրա՝ տվյալները բացելու համար',
+    sexM:'Արական',sexF:'Իգական',sexU:'Նշված չէ',
+    parents:'Ծնողներ',spouses:'Ամուսին / կին',siblings:'Քույրեր և եղբայրներ',children:'Զավակներ',none:'Նշված չեն',
+    showOnTree:'Ցույց տալ ծառի վրա',
+    pickInSearch:'Ընտրել ազգակցության որոնման մեջ',
+    editBtn:'Խմբագրել',
+    deleteBtn:'Ջնջել',
+    confirmDeleteQ:nm=>`Վստա՞հ եք, որ ուզում եք ջնջել «${nm}» գրառումը տոհմածառից։`,
+    confirmYes:'Այո, ջնջել',
+    confirmNo:'Չեղարկել',
+    deletedMsg:'Գրառումը ջնջվեց։ Սեղմիր «Պահպանել HTML»՝ փոփոխությունը պահպանելու համար։',
+    nothingFound:'Ոչինչ չի գտնվել',
+    editTitle:'Խմբագրել գրառումը',addTitle:'Ավելացնել անձ',
+    editSub:'Ծնողների և ամուսնու անունները ընտրիր ծառից։',
+    lblNameHy:'Անուն և ազգանուն (Հայերեն)',
+    lblNameRu:'Անուն և ազգանուն (Ռուսերեն)',
+    lblSex:'Սեռ',lblDate:'Կյանքի տարիներ',
+    lblAka:'Անգլերեն անուն, մականուն, վայրեր',
+    lblBio:'Կենսագրություն / նշումներ',
+    lblPar1:'Ծնող 1',lblPar2:'Ծնող 2',lblMate:'Ամուսին / կին',
+    notSpecified:'Նշված չէ',applyBtn:'Կիրառել',
+    errEdit:'Նշիր անունը և ստուգիր ծնողներին։ Չի կարելի կրկնել նույն անձին կամ ընտրել սեփական ժառանգին։',
+    savedEdit:'Փոփոխությունները կիրառվեցին։ Սեղմիր «Պահպանել HTML»՝ ֆայլը պահպանելու համար։',
+    gedTitle:'GEDCOM ներմուծում և արտահանում',
+    gedImpTitle:'Բացել .ged ֆայլ',
+    gedImpDesc:'Բեռնել տոհմածառը MyHeritage, Gramps կամ այլ ծրագրից (UTF-8 / UTF-16)։',
+    gedImpBtn:'Ընտրել .ged ֆայլ',
+    gedExpTitle:'Ներբեռնել .ged ֆայլ',
+    gedExpDesc:'Արտահանել ընթացիկ տոհմածառը ստանդարտ GEDCOM 5.5.1 (UTF-8) ձևաչափով։',
+    gedExpBtn:'Ներբեռնել .ged',
+    openTreeTitle:'Բացե՞լ նոր տոհմածառը',
+    openTreeDesc:'Նոր ծառը կփոխարինի ընթացիկին այս էջում։ Սկզբնական ֆայլը չի փոխվի։',
+    openTreeBtn:'Բացել ծառը',
+    gedExported:'GEDCOM (.ged) ֆայլը ներբեռնվեց։',
+    htmlSaved:'Պատրաստի index.html ֆայլը ներբեռնվեց (բացվելու է դիտման ռեժիմով և հայերեն)։',
+    howTitle:'Ինչպես օգտվել',
+    howHtml:'<p><strong>Ազգակցություն.</strong> Ընտրիր երեք անձի (կամ երկուսին՝ երրորդ դաշտը թողնելով դատարկ)։ Որոնումը միաժամանակ աշխատում է հայերեն, ռուսերեն և անգլերեն։</p><p><strong>Տոհմածառ.</strong> Կարելի է մեծացնել/փոքրացնել սխեման, տեղաշարժել մկնիկով և սեղմել ցանկացած անձի վրա՝ պրոֆիլը տեսնելու համար։</p><p><strong>Ադմինի ռեժիմ.</strong> Փոփոխություններ կատարելու, նոր հարազատ ավելացնելու կամ ֆայլը պահպանելու համար մուտք գործեք «🔒 Ադմին» կոճակով։</p>',
+    andWord:' և ',
+    noLinkTitle:'Կապ չի գտնվել',noLinkShort:'կապ չկա',
+    noLinkLine:'Ծառում ընդհանուր նախնի կամ ամուսնական կապ չկա։',
+    noLinkDesc:'Ստուգիր երկու անձանց նշված ծնողներին և ամուսիններին։',
+    bloodDesc:(a,b,multi,anc,child)=>`Առաջին անձից վերև՝ ${a} սերունդ, երկրորդից՝ ${b}։ ${multi?'Ցուցադրված է ուղիներից մեկը։ ':''}Մոտակա ընդհանուր նախնիներ՝ ${anc}։${child?' Ընդհանուր զավակ՝ '+child+'։':''}`,
+    affDesc:(steps)=>`Արյունակցական ընդհանուր նախնի չկա։ Գտնվել է ամենակարճ կապը ամուսնությամբ (${steps} քայլ)։`,
+    addRelativeBtn:'＋ Ավելացնել հարազատ',
+    addSeparateBtn:'Ավելացնել առանձին',
+    switchCenterPh:'Փոխել կենտրոնի անձին...',
+    addFather:'Ավելացնել հայր',
+    addMother:'Ավելացնել մայր',
+    addBrother:'Ավելացնել եղբայր',
+    addSister:'Ավելացնել քույր',
+    addPartner:'Ավելացնել զուգընկեր',
+    addOtherPartner:'Ավելացնել այլ զուգընկեր',
+    partnerSubF:'Կին, նախկին կին, քաղաքացիական կին...',
+    partnerSubM:'Ամուսին, նախկին ամուսին...',
+    addSon:'Ավելացնել որդի',
+    addDaughter:'Ավելացնել դուստր',
+    quickAddFor:(act,who)=>`${act}՝ ${who}-ի համար`,
+    secondParent:'Երկրորդ ծնող',
+    relAddedMsg:'Հարազատը ավելացվեց։ Սեղմիր «Պահպանել HTML»՝ փոփոխությունները պահպանելու համար։',
+    loginTitle:'Մուտք ադմինի ռեժիմ',
+    loginDesc:'Մուտքագրեք ադմինիստրատորի գաղտնաբառը՝ տոհմածառը խմբագրելու համար։',
+    loginLbl:'Գաղտնաբառ',
+    loginBtn:'Մուտք գործել',
+    loginErr:'Սխալ գաղտնաբառ։ Փորձեք կրկին։',
+    loginOk:'Դուք մուտք գործեցիք ադմինի ռեժիմ։',
+    logoutOk:'Դուք դուրս եկաք ադմինի ռեժիմից (դիտման ռեժիմ)։',
+    passTitle:'Փոխել ադմինի գաղտնաբառը',
+    passCur:'Ընթացիկ գաղտնաբառ',
+    passNew:'Նոր գաղտնաբառ (առնվազն 4 նիշ)',
+    passConf:'Կրկնեք նոր գաղտնաբառը',
+    passSave:'Պահպանել գաղտնաբառը',
+    passErrCur:'Ընթացիկ գաղտնաբառը սխալ է։',
+    passErrShort:'Նոր գաղտնաբառը պետք է ունենա առնվազն 4 նիշ։',
+    passErrMatch:'Նոր գաղտնաբառերը չեն համընկնում։',
+    passOk:'Գաղտնաբառը փոխվեց։ Սեղմիր «Պահպանել HTML»՝ նոր գաղտնաբառը ֆայլում պահելու համար։'
+  },
+  ru:{
+    docTitle:'ԴԱՄՐՉՈՆՑ ՏՈՀՄԱԾԱՌ',
+    brand:'ԴԱՄՐՉՈՆՑ ՏՈՀՄԱԾԱՌ',
+    tabSearch:'Поиск родства',
+    tabTree:'Древо',
+    tabDir:'Все люди',
+    adminBtn:'🔒 Админ',
+    adminBtnActive:'🔓 Админ',
+    adminBadge:'★ Режим администратора',
+    add:'＋ Добавить',
+    gedcom:'GEDCOM',
+    save:'Сохранить HTML',
+    passBtn:'Пароль',
+    exitBtn:'Выйти',
+    h1Search:'Кто кому родня?',
+    subSearch:'Выберите троих из семейного древа, чтобы увидеть все три связи (или двоих для пары).',
+    h1Tree:'Семейное древо Дамрчонц',
+    subTree:'Интерактивная схема поколений. Нажмите на любого человека, чтобы увидеть подробности.',
+    h1Dir:'Все люди',
+    subDir:'Список всех людей в семейном древе с быстрым поиском и фильтром.',
+    peopleCount:n=>n+' чел.',
+    pickLabels:['Первый человек','Второй человек','Третий человек'],
+    pickPlaceholder:'Имя, фамилия (арм., рус., англ.)',
+    calcBtn:'Показать родство \u00A0→',
+    helpNote:'Стрелка ↑ ведёт к родителю, ↓ к ребёнку, ↔ к супругу. Расчёт опирается на записанные в дереве связи.',
+    footerNote:'ԴԱՄՐՉՈՆՑ ՏՈՀՄԱԾԱՌ · Автономный семейный архив',
+    howBtn:'Как пользоваться',
+    schemeOver:'Схема родства',
+    commonThreeOne:'Общий предок троих',
+    commonThreeMany:'Общие предки троих',
+    commonTwoOne:'Общий предок',
+    commonTwoMany:'Общие предки',
+    notFoundTree:'В дереве не найдены',
+    roleHint:'На линиях указана роль первого в каждой паре',
+    familyLinks:'Связи в семье',
+    affTag:'через брак',
+    errPick:'Выберите хотя бы двух разных людей из списка (или троих для полной схемы).',
+    emptyTitle:'Выберите людей из дерева',
+    emptyText:'Начните вводить имя в полях выше. Поиск понимает армянский, русский и английский языки.',
+    noMatches:'Нет совпадений. Проверьте написание.',
+    treePlaceholder:'Найти человека на древе (армянский, русский, английский)...',
+    dirPlaceholder:'Поиск по имени, фамилии, году (арм., рус., англ.)...',
+    fitBtn:'Вместить всё',
+    fltAll:'Все',fltM:'Мужчины',fltF:'Женщины',
+    dirStats:(shown,total,m,f)=>`Показано ${shown} из ${total} чел. (мужчин: ${m}, женщин: ${f})`,
+    legMale:'Мужчины',
+    legFemale:'Женщины',
+    legMarriage:'Брак',
+    legClick:'Клик по карточке — профиль',
+    sexM:'Мужской',sexF:'Женский',sexU:'Не указан',
+    parents:'Родители',spouses:'Супруг / супруга',siblings:'Братья и сёстры',children:'Дети',none:'Не указаны',
+    showOnTree:'Показать на древе',
+    pickInSearch:'Выбрать в поиске родства',
+    editBtn:'Редактировать',
+    deleteBtn:'Удалить',
+    confirmDeleteQ:nm=>`Вы уверены, что хотите удалить «${nm}» из древа?`,
+    confirmYes:'Да, удалить',
+    confirmNo:'Отмена',
+    deletedMsg:'Запись удалена. Нажмите «Сохранить HTML», чтобы сохранить изменения.',
+    nothingFound:'Ничего не найдено',
+    editTitle:'Изменить запись',addTitle:'Добавить человека',
+    editSub:'Имена родителей и супруга выбирайте из дерева.',
+    lblNameHy:'Имя и фамилия (Армянский / Հայերեն)',
+    lblNameRu:'Имя и фамилия (Русский)',
+    lblSex:'Пол',lblDate:'Годы жизни',
+    lblAka:'Английское имя, прозвище, места',
+    lblBio:'Биография / заметки',
+    lblPar1:'Родитель 1',lblPar2:'Родитель 2',lblMate:'Супруг / супруга',
+    notSpecified:'Не указан',applyBtn:'Применить',
+    errEdit:'Укажите имя и проверьте родителей. Нельзя повторить одного человека или выбрать своего потомка.',
+    savedEdit:'Изменения применены. Нажмите «Сохранить HTML», чтобы они сохранились в файле.',
+    gedTitle:'Импорт и экспорт GEDCOM',
+    gedImpTitle:'Открыть файл .ged',
+    gedImpDesc:'Загрузить семейное древо из MyHeritage, Gramps или другой программы (UTF-8 / UTF-16).',
+    gedImpBtn:'Выбрать файл .ged',
+    gedExpTitle:'Скачать файл .ged',
+    gedExpDesc:'Выгрузить текущее древо в стандартный файл GEDCOM 5.5.1 (UTF-8).',
+    gedExpBtn:'Скачать .ged',
+    openTreeTitle:'Открыть дерево?',
+    openTreeDesc:'Новое дерево заменит текущее в этой вкладке. Исходный файл останется без изменений.',
+    openTreeBtn:'Открыть дерево',
+    gedExported:'Файл GEDCOM (.ged) скачан.',
+    htmlSaved:'Готовый файл index.html скачан (откроется в режиме просмотра и на армянском языке).',
+    howTitle:'Как пользоваться',
+    howHtml:'<p><strong>Поиск родства:</strong> Выберите трёх людей (или двоих, оставив третье поле пустым). Поиск работает одновременно на армянском, русском и английском языках.</p><p><strong>Древо:</strong> Масштабируйте схему колёсиком мыши, перетаскивайте её и нажимайте на карточки людей для просмотра профиля.</p><p><strong>Режим администратора:</strong> Для редактирования древа, добавления родственников и сохранения файла войдите через кнопку «🔒 Админ».</p>',
+    andWord:' и ',
+    noLinkTitle:'Связь не найдена',noLinkShort:'нет пути',
+    noLinkLine:'В дереве нет общего предка или пути через брак.',
+    noLinkDesc:'Проверьте указанных родителей и супругов обоих людей.',
+    bloodDesc:(a,b,multi,anc,child)=>`От первого человека вверх ${a}, от второго ${b}. ${multi?'Показан один из путей. ':''}Ближайшие общие предки — ${anc}.${child?' Общий ребёнок — '+child+'.':''}`,
+    affDesc:(steps)=>`Кровных общих предков в дереве нет. Найдена кратчайшая связь через брак (шагов: ${steps}).`,
+    addRelativeBtn:'＋ Добавить родственника',
+    addSeparateBtn:'Добавить отдельно',
+    switchCenterPh:'Сменить человека в центре...',
+    addFather:'Добавить отца',
+    addMother:'Добавить мать',
+    addBrother:'Добавить брата',
+    addSister:'Добавить сестру',
+    addPartner:'Добавить партнёра',
+    addOtherPartner:'Добавить другого партнёра',
+    partnerSubF:'Жена, бывшая жена, гражданская жена...',
+    partnerSubM:'Муж, бывший муж, гражданский муж...',
+    addSon:'Добавить сына',
+    addDaughter:'Добавить дочь',
+    quickAddFor:(act,who)=>`${act} для: ${who}`,
+    secondParent:'Второй родитель',
+    relAddedMsg:'Родственник добавлен! Нажмите «Сохранить HTML», чтобы сохранить изменения.',
+    loginTitle:'Вход в режим администратора',
+    loginDesc:'Введите пароль администратора для редактирования семейного древа.',
+    loginLbl:'Пароль',
+    loginBtn:'Войти',
+    loginErr:'Неверный пароль. Попробуйте снова.',
+    loginOk:'Вы вошли в режим администратора.',
+    logoutOk:'Вы вышли из режима администратора (режим просмотра).',
+    passTitle:'Смена пароля администратора',
+    passCur:'Текущий пароль',
+    passNew:'Новый пароль (минимум 4 символа)',
+    passConf:'Повторите новый пароль',
+    passSave:'Сохранить пароль',
+    passErrCur:'Текущий пароль указан неверно.',
+    passErrShort:'Новый пароль должен содержать минимум 4 символа.',
+    passErrMatch:'Новые пароли не совпадают.',
+    passOk:'Пароль изменён. Нажмите «Сохранить HTML», чтобы сохранить новый пароль в файле.'
+  }
+};
+
+const seedObj=JSON.parse($('seed').textContent);
+let lang=seedObj.lang==='ru'?'ru':'hy'; // Default Armenian (hy)
+let data=seedObj.data,source=seedObj.source||'ԴԱՄՐՉՈՆՑ ՏՈՀՄԱԾԱՌ',ids=seedObj.ids||[47,13,54];
+let passHash=seedObj.passHash||sha256('admin1234');
+let isAdmin=false; // Always starts in Viewer (Read-Only) mode
+let dirty=false,activeTab='search',dirFilter='all',highlightId=null,lastFocusId=ids[0]??0,overlayCenterId=null;
+let treeLayout={nodes:[],edges:[],couples:[],pos:new Map(),minX:0,width:1000,height:600,maxGen:0};
+let vp={x:0,y:0,scale:1};
+
+const T=()=>I18N[lang];
+
+function showAlert(msg,ok=false){
+  const el=$('alert');
+  el.textContent=msg;
+  el.className='err'+(ok?' ok':'');
+}
+
+function dispName(p){
+  if(!p)return '';
+  return lang==='hy'?(p.nameHy||p.name):(p.name||p.nameHy);
+}
+
+function fullname(k){
+  const p=data[k];if(!p)return '';
+  const nm=dispName(p);
+  return nm+(data.some((r,i)=>i!==k&&dispName(r)===nm)?' №'+(k+1):'');
+}
+
+function reindex(){
+  data.forEach((p,i)=>{
+    p.par=[...new Set((p.par||[]).filter(j=>data[j]&&j!==i))];
+    p.mates=[...new Set((p.mates||[]).filter(j=>data[j]&&j!==i))];
+    p.kids=[];
+  });
+  data.forEach((p,i)=>{
+    p.par.forEach(j=>{if(!data[j].kids.includes(i))data[j].kids.push(i)});
+    p.mates.forEach(m=>{if(!data[m].mates.includes(i))data[m].mates.push(i)});
+  });
+  data.forEach(p=>{
+    p.key=norm([
+      p.name,p.nameHy,p.date,p.aka,p.bio,
+      ...p.par.map(j=>data[j]?.name),...p.par.map(j=>data[j]?.nameHy),
+      ...p.mates.map(j=>data[j]?.name),...p.mates.map(j=>data[j]?.nameHy)
+    ].join(' '));
+  });
+  updateHeaderCounts();
+  computeTreeLayout();
+}
+
+function updateHeaderCounts(){
+  const t=T();
+  $('src').textContent=source+' · '+t.peopleCount(data.length);
+  $('tab-dir').textContent=t.tabDir+' ('+data.length+')';
+}
+
+function applyAdminUI(){
+  const t=T();
+  $('admin-bar').hidden=!isAdmin;
+  $('admin-btn').textContent=isAdmin?t.adminBtnActive:t.adminBtn;
+  $('admin-btn').classList.toggle('is-admin',isAdmin);
+  $('footer-admin').textContent=isAdmin?t.exitBtn:t.adminBtn;
+  if(activeTab==='tree')renderTree();
+}
+
+function applyLangUI(){
+  const t=T();
+  document.documentElement.lang=lang;
+  document.title=t.docTitle;
+  $('brand-name').textContent=t.brand;
+  $('tab-search').textContent=t.tabSearch;
+  $('tab-tree').textContent=t.tabTree;
+  $('adm-badge').textContent=t.adminBadge;
+  $('adm-add').textContent=t.add;
+  $('adm-gedcom').textContent=t.gedcom;
+  $('adm-save').textContent=t.save;
+  $('adm-pass').textContent=t.passBtn;
+  $('adm-exit').textContent=t.exitBtn;
+  $('calc').textContent=t.calcBtn;
+  $('help-note').textContent=t.helpNote;
+  $('footer-note').textContent=t.footerNote;
+  $('how').textContent=t.howBtn;
+  $('tree-q').placeholder=t.treePlaceholder;
+  $('dir-q').placeholder=t.dirPlaceholder;
+  $('zoom-fit').textContent=t.fitBtn;
+  $('flt-all').textContent=t.fltAll;
+  $('flt-M').textContent=t.fltM;
+  $('flt-F').textContent=t.fltF;
+  $('tree-legend').innerHTML=
+    '<span class="leg-item"><span class="leg-dot" style="border-color:#2d7fb8"></span>'+esc(t.legMale)+'</span>'+
+    '<span class="leg-item"><span class="leg-dot" style="border-color:#d96690"></span>'+esc(t.legFemale)+'</span>'+
+    '<span class="leg-item"><span style="display:inline-block;width:16px;height:2px;background:#c58f55"></span>'+esc(t.legMarriage)+'</span>'+
+    '<span class="leg-item">'+esc(t.legClick)+'</span>';
+  $('lang-hy').classList.toggle('active',lang==='hy');
+  $('lang-ru').classList.toggle('active',lang==='ru');
+  $('page-h1').textContent=activeTab==='search'?t.h1Search:activeTab==='tree'?t.h1Tree:t.h1Dir;
+  $('page-sub').textContent=activeTab==='search'?t.subSearch:activeTab==='tree'?t.subTree:t.subDir;
+  updateHeaderCounts();
+  applyAdminUI();
+}
+
+function setLang(newLang){
+  if(lang===newLang)return;
+  lang=newLang;
+  applyLangUI();
+  setup();
+  if(activeTab==='tree')renderTree();
+  if(activeTab==='dir')renderDirectory();
+  if(!$('add-rel-overlay').hidden&&overlayCenterId!==null)openAddRelative(overlayCenterId);
+}
+
+$('lang-hy').onclick=()=>setLang('hy');
+$('lang-ru').onclick=()=>setLang('ru');
+
+/* =========================================================
+   ADMIN AUTHENTICATION & PASSWORD MANAGEMENT
+   ========================================================= */
+function openAdminLogin(){
+  if(isAdmin){
+    isAdmin=false;
+    closeAddRelative();
+    applyAdminUI();
+    showAlert(T().logoutOk,true);
+    return;
+  }
+  const t=T();
+  dialog(esc(t.loginTitle),
+    '<p>'+esc(t.loginDesc)+'</p>'+
+    '<form id="login-form">'+
+      '<label for="adm-pw">'+esc(t.loginLbl)+'</label>'+
+      '<input id="adm-pw" type="password" autocomplete="current-password" required>'+
+      '<div id="login-err" class="err"></div>'+
+      '<div class="dlg-actions"><button type="submit" class="primary">'+esc(t.loginBtn)+'</button></div>'+
+    '</form>'
+  );
+  $('adm-pw').focus();
+  $('login-form').onsubmit=e=>{
+    e.preventDefault();
+    const val=$('adm-pw').value;
+    if(sha256(val)===passHash){
+      isAdmin=true;
+      $('dlg').close();
+      applyAdminUI();
+      showAlert(t.loginOk,true);
+    }else{
+      $('login-err').textContent=t.loginErr;
+      $('adm-pw').select();
+    }
+  };
+}
+
+function openChangePassword(){
+  if(!isAdmin)return;
+  const t=T();
+  dialog(esc(t.passTitle),
+    '<form id="pass-form">'+
+      '<label for="pw-cur">'+esc(t.passCur)+'</label><input id="pw-cur" type="password" required>'+
+      '<label for="pw-new">'+esc(t.passNew)+'</label><input id="pw-new" type="password" required>'+
+      '<label for="pw-cnf">'+esc(t.passConf)+'</label><input id="pw-cnf" type="password" required>'+
+      '<div id="pw-err" class="err"></div>'+
+      '<div class="dlg-actions"><button type="submit" class="primary">'+esc(t.passSave)+'</button></div>'+
+    '</form>'
+  );
+  $('pw-cur').focus();
+  $('pass-form').onsubmit=e=>{
+    e.preventDefault();
+    const cur=$('pw-cur').value,nw=$('pw-new').value,cf=$('pw-cnf').value;
+    if(sha256(cur)!==passHash){$('pw-err').textContent=t.passErrCur;return}
+    if(nw.length<4){$('pw-err').textContent=t.passErrShort;return}
+    if(nw!==cf){$('pw-err').textContent=t.passErrMatch;return}
+    passHash=sha256(nw);
+    dirty=true;
+    $('dlg').close();
+    showAlert(t.passOk,true);
+  };
+}
+
+$('admin-btn').onclick=openAdminLogin;
+$('footer-admin').onclick=openAdminLogin;
+$('adm-exit').onclick=()=>{if(isAdmin)openAdminLogin()};
+$('adm-pass').onclick=openChangePassword;
+
+/* =========================================================
+   KINSHIP ENGINE (ARMENIAN + RUSSIAN, BLOOD + MARRIAGE)
+   ========================================================= */
+function chain(i){
+  let m=new Map([[i,[i]]]);
+  for(let [j,path] of m)for(let p of data[j].par)if(!m.has(p))m.set(p,[...path,p]);
+  return m;
+}
+function common(ms){
+  let all=[...ms[0].keys()].filter(i=>ms.every(m=>m.has(i)));
+  let above=new Set();
+  for(let i of all)for(let p of data[i].par)above.add(p);
+  return all.filter(i=>!above.has(i)).sort((a,b)=>ms.reduce((s,m)=>s+m.get(a).length-m.get(b).length,0));
+}
+
+function termRu(a,b,s){
+  let m=s==='M',f=s==='F',pick=(x,y,z)=>m?x:f?y:z;
+  if(a===b&&a===0)return 'тот же человек';
+  if(!a||!b){
+    let n=a+b;
+    if(n===1)return a?pick('сын','дочь','ребёнок'):pick('отец','мать','родитель');
+    if(n>7)return (a?'потомок':'предок')+' через '+n+' поколений';
+    return 'пра'.repeat(n-2)+(a?pick('внук','внучка','внук или внучка'):pick('дедушка','бабушка','дедушка или бабушка'));
+  }
+  let small=Math.min(a,b),d=Math.abs(a-b),degree=small+(d>=2?1:0);
+  if(degree>8||d>5||(!m&&!f))return 'боковое родство ('+a+' и '+b+' покол.)';
+  let prefix=degree===1?'':['','','двоюродн','троюродн','четвероюродн','пятиюродн','шестиюродн','семиюродн','восьмиюродн'][degree]+(m?'ый ':'ая ');
+  if(!d)return prefix+(m?'брат':'сестра');
+  if(d===1)return prefix+(a<b?(m?'дядя':'тётя'):(m?'племянник':'племянница'));
+  return prefix+'пра'.repeat(d-2)+(a<b?(m?'дедушка':'бабушка'):(m?'внук':'внучка'));
+}
+
+function termHy(a,b,s,parentSexOfOther){
+  let m=s==='M',f=s==='F',pick=(x,y,z)=>m?x:f?y:z;
+  if(a===b&&a===0)return 'նույն մարդը';
+  if(!a||!b){
+    let n=a+b;
+    if(n===1)return a?pick('որդի','դուստր','զավակ'):pick('հայր','մայր','ծնող');
+    if(n===2)return a?'թոռ':pick('պապ','տատ','պապ կամ տատ');
+    if(n===3)return a?'ծոռ':pick('նախապապ','նախատատ','նախապապ կամ նախատատ');
+    if(n===4)return a?'կոռ':pick('նախանախապապ','նախանախատատ','նախանախապապ կամ նախանախատատ');
+    return a?('ժառանգ ('+n+' սերունդ)'):('նախնի ('+n+' սերունդ)');
+  }
+  if(a===1&&b===1)return pick('եղբայր','քույր','եղբայր կամ քույր');
+  if(a===1&&b===2){
+    if(m)return parentSexOfOther==='M'?'հորեղբայր':parentSexOfOther==='F'?'քեռի':'հորեղբայր կամ քեռի';
+    if(f)return parentSexOfOther==='M'?'հորաքույր':parentSexOfOther==='F'?'մորաքույր':'հորաքույր կամ մորաքույր';
+    return 'հորեղբայր / քեռի / հորաքույր';
+  }
+  if(a===2&&b===1)return pick('զարմիկ','զարմուհի','զարմիկ կամ զարմուհի');
+  if(a===b){
+    if(a===2)return pick('զարմիկ','զարմուհի','զարմիկ');
+    if(a===3)return pick('երկրորդ կարգի զարմիկ','երկրորդ կարգի զարմուհի','երկրորդ կարգի զարմիկ');
+    if(a===4)return pick('երրորդ կարգի զարմիկ','երրորդ կարգի զարմուհի','երրորդ կարգի զարմիկ');
+    return (a-1)+'-րդ կարգի '+pick('զարմիկ','զարմուհի','զարմիկ');
+  }
+  let d=Math.abs(a-b);
+  if(a<b&&d===2&&a===1)return pick('երկրորդ կարգի պապ','երկրորդ կարգի տատ','երկրորդ կարգի պապ/տատ');
+  if(a>b&&d===2&&b===1)return 'երկրորդ կարգի թոռ';
+  if(a<b&&d===1)return 'երկրորդ կարգի '+pick('հորեղբայր','հորաքույր','բարեկամ');
+  if(a>b&&d===1)return 'երկրորդ կարգի '+pick('զարմիկ','զարմուհի','զարմիկ');
+  return 'բարեկամ ('+a+' և '+b+' սեր.)';
+}
+
+function bfsMarriage(start,end){
+  if(start===end)return null;
+  let q=[[start,[]]],seen=new Set([start]);
+  while(q.length){
+    let [cur,steps]=q.shift();
+    if(steps.length>=8)continue;
+    let nexts=[];
+    data[cur].mates.forEach(m=>nexts.push([m,'mate']));
+    data[cur].par.forEach(p=>nexts.push([p,'up']));
+    data[cur].kids.forEach(k=>nexts.push([k,'down']));
+    for(let [n,dir] of nexts){
+      if(seen.has(n))continue;
+      let ns=[...steps,{to:n,dir}];
+      if(n===end)return ns;
+      seen.add(n);
+      q.push([n,ns]);
+    }
+  }
+  return null;
+}
+
+function affinityTitle(x,y,steps){
+  let dirs=steps.map(s=>s.dir).join(','),sx=data[x].sex,sy=data[y].sex;
+  let pick=(s,m,f,u)=>s==='M'?m:s==='F'?f:u;
+  if(lang==='hy'){
+    if(dirs==='mate'){let A=pick(sx,'ամուսին','կին','ամուսին'),B=pick(sy,'ամուսին','կին','ամուսին');return {t:A+' և '+B,short:A}}
+    if(dirs==='mate,up'){let A=pick(sx,'փեսա','հարս','փեսա / հարս'),B=sx==='M'?pick(sy,'աներ','զոքանչ','աներ / զոքանչ'):pick(sy,'սկեսրայր','սկեսուր','սկեսրայր / սկեսուր');return {t:A+' և '+B,short:A}}
+    if(dirs==='down,mate'){let A=sy==='M'?pick(sx,'աներ','զոքանչ','աներ / զոքանչ'):pick(sx,'սկեսրայր','սկեսուր','սկեսրայր / սկեսուր'),B=pick(sy,'փեսա','հարս','փեսա / հարս');return {t:A+' և '+B,short:A}}
+    if(dirs==='up,down,mate'){let A=sy==='M'?pick(sx,'աներձագ','քենի','բարեկամ'):pick(sx,'տագր','տալ','բարեկամ'),B=pick(sy,'փեսա','հարս','փեսա / հարս');return {t:A+' և '+B,short:A}}
+    if(dirs==='mate,up,down'){let A=pick(sx,'փեսա','հարս','փեսա / հարս'),B=sx==='M'?pick(sy,'աներձագ','քենի','բարեկամ'):pick(sy,'տագր','տալ','բարեկամ');return {t:A+' և '+B,short:A}}
+    if(dirs==='down,mate,up'){return {t:'խնամիներ',short:'խնամի'}}
+    return {t:'ամուսնական կապ ('+steps.length+' քայլ)',short:'ամուսնությամբ'};
+  }
+  if(dirs==='mate'){let A=pick(sx,'муж','жена','супруг(а)'),B=pick(sy,'муж','жена','супруг(а)');return {t:A+' и '+B,short:A}}
+  if(dirs==='mate,up'){let A=pick(sx,'зять','невестка','зять / невестка'),B=sx==='M'?pick(sy,'тесть','тёща','родитель жены'):pick(sy,'свёкор','свекровь','родитель мужа');return {t:A+' и '+B,short:A}}
+  if(dirs==='down,mate'){let A=sy==='M'?pick(sx,'тесть','тёща','родитель жены'):pick(sx,'свёкор','свекровь','родитель мужа'),B=pick(sy,'зять','невестка','зять / невестка');return {t:A+' и '+B,short:A}}
+  if(dirs==='up,down,mate'){let A=sy==='M'?pick(sx,'шурин','свояченица','родня жены'):pick(sx,'деверь','золовка','родня мужа'),B=pick(sy,'зять','невестка','супруг(а) брата/сестры');return {t:A+' и '+B,short:A}}
+  if(dirs==='mate,up,down'){let A=pick(sx,'зять','невестка','супруг(а) брата/сестры'),B=sx==='M'?pick(sy,'шурин','свояченица','родня жены'):pick(sy,'деверь','золовка','родня мужа');return {t:A+' и '+B,short:A}}
+  if(dirs==='down,mate,up'){let A=pick(sx,'сват','сватья','сват/сватья'),B=pick(sy,'сват','сватья','сват/сватья');return {t:A+' и '+B,short:A}}
+  return {t:'родство через брак ('+steps.length+' шага)',short:'через брак'};
+}
+
+function pair(i,j,sel,ms){
+  const t=T(),both=common([ms[i],ms[j]]),x=sel[i],y=sel[j],child=data[x].kids.find(k=>data[k].par.includes(y));
+  if(both.length){
+    let root=both[0],l=ms[i].get(root),r=ms[j].get(root),a=l.length-1,b=r.length-1;
+    let parOfY=r.length>=2?data[r[1]].sex:'U',parOfX=l.length>=2?data[l[1]].sex:'U';
+    let fn=lang==='hy'?termHy:termRu;
+    let A=fn(a,b,data[x].sex,parOfY),B=fn(b,a,data[y].sex,parOfX);
+    if(lang==='ru'&&a&&b&&(data[x].sex==='U'||data[y].sex==='U')){
+      if(data[x].sex==='U')A=termRu(a,b,'M')+' / '+termRu(a,b,'F');
+      if(data[y].sex==='U')B=termRu(b,a,'M')+' / '+termRu(b,a,'F');
+    }
+    let line=l.map(k=>fullname(k)).join(' ↑ ')+(b?' ↓ '+r.slice(0,-1).reverse().map(k=>fullname(k)).join(' ↓ '):'');
+    let short=(A.includes('боковое родство')||A.includes(' / '))?(lang==='hy'?'բարեկամ':'боковая линия'):A;
+    return {
+      i,j,both,isAff:false,t:A+t.andWord+B,short,line,
+      desc:t.bloodDesc(a,b,both.length>1,both.map(k=>fullname(k)).join(', '),child!==undefined?fullname(child):'')
+    };
+  }
+  let path=bfsMarriage(x,y);
+  if(path){
+    let sym={up:' ↑ ',down:' ↓ ',mate:' ↔ '},line=fullname(x);
+    path.forEach(s=>{line+=sym[s.dir]+fullname(s.to)});
+    let lbl=affinityTitle(x,y,path);
+    return {i,j,both:[],isAff:true,linked:true,t:lbl.t,short:lbl.short,line,desc:t.affDesc(path.length)};
+  }
+  return {i,j,both:[],isAff:false,linked:false,t:t.noLinkTitle,short:t.noLinkShort,line:t.noLinkLine,desc:t.noLinkDesc};
+}
+
+function badge(title,x,y){
+  let parts=[title];
+  if(title.length>18&&title.includes(' ')){const b=title.indexOf(' ');parts=[title.slice(0,b),title.slice(b+1)]}
+  const w=Math.min(174,Math.max(80,Math.max(...parts.map(p=>p.length))*8.2+28)),h=parts.length===1?34:48;
+  return '<rect x="'+(x-w/2)+'" y="'+(y-h/2)+'" width="'+w+'" height="'+h+'" rx="16" fill="#f6edd5"/>'+
+    parts.map((line,idx)=>'<text x="'+x+'" y="'+(y+5+(parts.length===1?0:idx*17-8.5))+'" text-anchor="middle" fill="#234439" font-size="14.5" '+(line.length>15?'textLength="'+(w-18)+'" lengthAdjust="spacingAndGlyphs"':'')+'>'+esc(line)+'</text>').join('');
+}
+
+function diagramSVG(ps,sel){
+  const isTwo=sel.length===2;
+  const nodes=isTwo?[[115,130],[395,130]]:[[255,54],[88,284],[422,284]];
+  const tags=isTwo?[[255,130]]:[[159,164],[351,164],[255,284]];
+  const vh=isTwo?245:367;
+  return '<svg viewBox="0 0 510 '+vh+'" role="img" aria-label="'+esc(T().schemeOver)+'"><g stroke="#e3d5a2" stroke-width="1.6" fill="none">'+
+    ps.map(({i,j,both,isAff})=>'<path '+(!both.length?'stroke-dasharray="5 5"':'')+(isAff?' stroke="#ffce91"':'')+' d="M'+nodes[i].join(' ')+' L'+nodes[j].join(' ')+'"/>').join('')+
+    '</g>'+
+    ps.map(({short},k)=>badge(short,...tags[k])).join('')+
+    nodes.map(([x,y],i)=>{
+      let name=fullname(sel[i]),initial=name.split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase(),cut=name.length>22?name.slice(0,20)+'…':name;
+      return '<g transform="translate('+x+' '+y+')" text-anchor="middle"><circle r="44" fill="#15463a" stroke="'+pale[i]+'" stroke-width="1"/><circle r="37" fill="'+pale[i]+'"/><text y="9" font-family="Georgia,serif" font-size="25" fill="#153c32">'+esc(initial)+'</text><rect x="-86" y="46" width="172" height="31" rx="8" fill="#15463a"/><text y="67" font-size="16.5" '+(cut.length>=16?'textLength="158" lengthAdjust="spacingAndGlyphs"':'')+' fill="#fff9e8">'+esc(cut)+'</text></g>';
+    }).join('')+'</svg>';
+}
+
+const dot=i=>'<span class="dot" style="--c:'+colors[i]+'"></span>';
+
+function calc(){
+  const t=T();
+  const activeSel=ids.filter(x=>x!=null&&data[x]);
+  if(activeSel.length<2||new Set(activeSel).size<activeSel.length){
+    showAlert(t.errPick);
+    return;
+  }
+  showAlert('');
+  const sel=activeSel.length===3?ids:activeSel;
+  const ms=sel.map(chain);
+  const roots=common(ms);
+  const pairsIdx=sel.length===3?[[0,1],[0,2],[1,2]]:[[0,1]];
+  const ps=pairsIdx.map(([i,j])=>pair(i,j,sel,ms));
+  const commonLabel=sel.length===3?(roots.length===1?t.commonThreeOne:t.commonThreeMany):(roots.length===1?t.commonTwoOne:t.commonTwoMany);
+
+  $('result').innerHTML='<div class="result"><section class="graph"><div class="over">'+esc(t.schemeOver)+'</div>'+
+    diagramSVG(ps,sel)+
+    '<div class="common"><div class="over">'+esc(commonLabel)+'</div><strong>'+esc(roots.map(k=>fullname(k)).join(' · ')||t.notFoundTree)+'</strong><small>'+esc(t.roleHint)+'</small></div></section><section class="pairs"><h2>'+esc(t.familyLinks)+'</h2>'+
+    ps.map(({i,j,t:relTitle,line,desc,isAff})=>'<details class="pair"'+(sel.length===2?' open':'')+'><summary><span class="names">'+dot(i)+esc(fullname(sel[i]))+'<i>·</i>'+dot(j)+esc(fullname(sel[j]))+'</span><h3>'+esc(relTitle[0].toUpperCase()+relTitle.slice(1))+(isAff?'<span class="aff-tag">'+esc(t.affTag)+'</span>':'')+'</h3><p class="trail">'+esc(line)+'</p></summary><div class="more">'+esc(desc)+'</div></details>').join('')+
+    '</section></div>';
+}
+
+function find(text){
+  let search=norm(text);
+  if(!search)return data.map((_,i)=>i);
+  let words=search.split(/\s+/);
+  return data.map((_,i)=>i).filter(i=>words.every(w=>data[i].key.includes(w)))
+    .sort((a,b)=>Number(norm(dispName(data[b])).includes(search))-Number(norm(dispName(data[a])).includes(search)));
+}
+function note(i){
+  let p=data[i],alt=lang==='hy'?p.name:p.nameHy;
+  return ['№ '+(i+1),alt&&alt!==dispName(p)?alt:'',p.date,p.par.map(j=>dispName(data[j])).join(' + '),p.aka].filter(Boolean).join(' · ');
+}
+function closeMenus(){document.querySelectorAll('.options').forEach(el=>el.replaceChildren())}
+
+function setup(){
+  const t=T();
+  document.querySelectorAll('.pick').forEach(x=>x.remove());
+  [0,1,2].forEach(i=>{
+    let id=ids[i];
+    let el=document.createElement('div');
+    el.className='pick';
+    el.innerHTML='<label for="p'+i+'">'+dot(i)+esc(t.pickLabels[i])+'</label><input autocomplete="off" id="p'+i+'" placeholder="'+esc(t.pickPlaceholder)+'"><button aria-label="Clear '+(i+1)+'" class="clear">×</button><div class="options"></div>';
+    $('picker').insertBefore(el,$('calc'));
+    let input=$('p'+i),opts=el.lastChild,hot=-1,found=[];
+    function choose(k){
+      ids[i]=k;input.value=fullname(k);closeMenus();input.blur();
+      if(ids.filter(v=>v!=null&&data[v]).length>=2)calc();
+    }
+    function draw(){
+      closeMenus();hot=-1;
+      found=find(ids[i]!=null?'':input.value).filter(k=>!ids.some((v,j)=>v===k&&i!==j)).slice(0,75);
+      opts.innerHTML=found.map(k=>'<button data-k="'+k+'">'+esc(fullname(k))+'<small>'+esc(note(k))+'</small></button>').join('')||'<p>'+esc(t.noMatches)+'</p>';
+    }
+    input.value=(id==null||!data[id])?'':fullname(id);
+    input.onfocus=()=>{input.select();draw()};
+    input.onclick=()=>{if(ids[i]!=null)input.select();draw()};
+    input.oninput=()=>{ids[i]=null;showAlert('');draw()};
+    el.querySelector('button').onclick=()=>{input.value='';ids[i]=null;showAlert('');if(ids.filter(v=>v!=null&&data[v]).length>=2)calc();else $('result').replaceChildren();input.focus()};
+    opts.onclick=e=>{let b=e.target.closest('button');if(b)choose(+b.dataset.k)};
+    input.onkeydown=e=>{
+      if(e.key==='Escape'){closeMenus();input.blur()}
+      else if(e.key==='Enter'&&found.length){e.preventDefault();choose(found[Math.max(0,hot)])}
+      else if(['ArrowUp','ArrowDown'].includes(e.key)&&opts.children.length&&found.length){
+        e.preventDefault();hot=(hot+(e.key==='ArrowDown'?1:-1)+found.length)%found.length;
+        [...opts.children].forEach((b,j)=>b.classList.toggle('hot',j===hot));
+        opts.children[hot].scrollIntoView({block:'nearest'});
+      }else if(e.key==='Tab')closeMenus();
+    };
+  });
+  $('result').replaceChildren();
+  if(ids.filter(k=>k!=null&&data[k]).length>=2)calc();
+  else $('result').innerHTML='<div class="panel"><h2>'+esc(t.emptyTitle)+'</h2><p>'+esc(t.emptyText)+'</p></div>';
+}
+
+document.addEventListener('click',e=>{if(!e.target.closest('.pick')&&!e.target.closest('.tree-search')&&!e.target.closest('.rel-switcher'))closeMenus()});
+$('calc').onclick=()=>{
+  ids.forEach((id,i)=>{
+    if(id!=null)return;
+    let q=norm($('p'+i)?.value||'');if(!q)return;
+    let exact=find(q).filter(k=>(norm(dispName(data[k]))===q||norm(data[k].name)===q||norm(data[k].nameHy)===q)&&!ids.includes(k));
+    if(exact.length===1){ids[i]=exact[0];$('p'+i).value=fullname(exact[0])}
+  });
+  calc();
+  if($('result').querySelector('.result'))$('result').scrollIntoView({block:'nearest'});
+};
+
+/* =========================================================
+   INTERACTIVE SVG FAMILY TREE (TAB 2)
+   ========================================================= */
+function computeTreeLayout(){
+  const N=data.length;
+  if(!N){treeLayout={nodes:[],edges:[],couples:[],pos:new Map(),minX:0,width:800,height:400,maxGen:0};return}
+  const gen=new Array(N).fill(0);
+  for(let iter=0;iter<N+5;iter++){
+    let ch=false;
+    for(let i=0;i<N;i++){
+      for(const p of data[i].par)if(gen[i]<gen[p]+1){gen[i]=gen[p]+1;ch=true}
+      for(const m of data[i].mates)if(gen[i]<gen[m]){gen[i]=gen[m];ch=true}
+    }
+    if(!ch)break;
+  }
+  for(let iter=0;iter<N;iter++){
+    let ch=false;
+    for(let i=0;i<N;i++){
+      if(!data[i].par.length&&data[i].kids.length){
+        const mk=Math.min(...data[i].kids.map(k=>gen[k]));
+        const mm=data[i].mates.length?Math.max(...data[i].mates.map(m=>gen[m])):0;
+        const tgt=Math.max(mk-1,mm);
+        if(gen[i]<tgt){gen[i]=tgt;ch=true}
+      }
+    }
+    if(!ch)break;
+  }
+  const minG=Math.min(...gen);
+  for(let i=0;i<N;i++)gen[i]-=minG;
+  const maxGen=Math.max(...gen);
+
+  const CW=205,CH=72,MG=18,UG=28,LH=136;
+  const vis=new Set(),units=[],p2u=new Map();
+  for(let i=0;i<N;i++){
+    if(vis.has(i))continue;
+    const mate=data[i].mates.find(m=>!vis.has(m)&&gen[m]===gen[i]);
+    const members=mate!==undefined?(data[i].sex==='F'&&data[mate].sex==='M'?[mate,i]:[i,mate]):[i];
+    members.forEach(id=>vis.add(id));
+    const uIdx=units.length;
+    members.forEach(id=>p2u.set(id,uIdx));
+    units.push({id:uIdx,members,gen:gen[i],w:members.length===2?CW*2+MG:CW,children:[],parentUnit:null,x:0,y:gen[i]*LH+48});
+  }
+  function depth(id,seen=new Set()){if(seen.has(id))return 0;seen.add(id);return data[id].par.length?1+Math.max(...data[id].par.map(p=>depth(p,seen))):0}
+  const extraLinks=[];
+  units.forEach(u=>{
+    let best=null,bd=-1,cands=new Set();
+    u.members.forEach(m=>{
+      if(data[m].par.length){
+        const pu=p2u.get(data[m].par[0]);
+        if(pu!==undefined&&pu!==u.id){cands.add(pu);const d=depth(m);if(d>bd){bd=d;best=pu}}
+      }
+    });
+    if(best!==null){
+      u.parentUnit=best;units[best].children.push(u.id);
+      cands.forEach(pu=>{if(pu!==best)extraLinks.push({pu,cu:u.id})});
+    }
+  });
+  const subW=new Array(units.length).fill(0);
+  function calcW(uid){
+    const u=units[uid];if(!u.children.length){subW[uid]=u.w;return u.w}
+    const cw=u.children.reduce((s,c)=>s+calcW(c),0)+(u.children.length-1)*UG;
+    subW[uid]=Math.max(u.w,cw);return subW[uid];
+  }
+  function place(uid,lx){
+    const u=units[uid];u.x=lx+subW[uid]/2;if(!u.children.length)return;
+    const cw=u.children.reduce((s,c)=>s+subW[c],0)+(u.children.length-1)*UG;
+    let cx=u.x-cw/2;
+    u.children.forEach(c=>{place(c,cx);cx+=subW[c]+UG});
+  }
+  const inLaw=new Set(extraLinks.map(l=>l.pu));
+  let rx=60;
+  units.filter(u=>u.parentUnit===null&&!inLaw.has(u.id)).forEach(r=>{calcW(r.id);place(r.id,rx);rx+=subW[r.id]+UG*2});
+  extraLinks.forEach(({pu,cu})=>{if(units[pu].parentUnit===null){calcW(pu);place(pu,units[cu].x+20)}});
+  for(let g=0;g<=maxGen;g++){
+    const row=units.filter(u=>u.gen===g).sort((a,b)=>a.x-b.x);
+    for(let i=1;i<row.length;i++){
+      const prev=row[i-1],cur=row[i],mx=prev.x+prev.w/2+cur.w/2+UG;
+      if(cur.x<mx)cur.x=mx;
+    }
+  }
+  const nodes=[],pos=new Map(),couples=[];
+  units.forEach(u=>{
+    if(u.members.length===2){
+      const [a,b]=u.members,ax=u.x-(CW+MG)/2,bx=u.x+(CW+MG)/2;
+      pos.set(a,{x:ax,y:u.y,w:CW,h:CH});pos.set(b,{x:bx,y:u.y,w:CW,h:CH});
+      nodes.push({id:a,x:ax,y:u.y,w:CW,h:CH},{id:b,x:bx,y:u.y,w:CW,h:CH});
+      couples.push({x1:ax+CW/2,x2:bx-CW/2,y:u.y+CH/2,midX:u.x});
+    }else{
+      const a=u.members[0];pos.set(a,{x:u.x,y:u.y,w:CW,h:CH});nodes.push({id:a,x:u.x,y:u.y,w:CW,h:CH});
+    }
+  });
+  const famG=new Map();
+  for(let i=0;i<N;i++){
+    if(!data[i].par.length)continue;
+    const k=[...data[i].par].sort((a,b)=>a-b).join(',');
+    if(!famG.has(k))famG.set(k,{pars:data[i].par,kids:[]});
+    famG.get(k).kids.push(i);
+  }
+  const edges=[];
+  famG.forEach(({pars,kids})=>{
+    let px,py;
+    if(pars.length>=2&&pos.has(pars[0])&&pos.has(pars[1])){
+      const p0=pos.get(pars[0]),p1=pos.get(pars[1]);px=(p0.x+p1.x)/2;py=Math.max(p0.y,p1.y)+CH/2;
+    }else{
+      const p0=pos.get(pars[0]);if(!p0)return;px=p0.x;py=p0.y+CH;
+    }
+    const kc=kids.map(k=>pos.get(k)).filter(Boolean);if(!kc.length)return;
+    const my=py+(Math.min(...kc.map(c=>c.y))-py)*0.52;
+    edges.push(`M${px} ${py} V${my}`);
+    const xs=kc.map(c=>c.x),mnx=Math.min(px,...xs),mxx=Math.max(px,...xs);
+    if(mxx>mnx)edges.push(`M${mnx} ${my} H${mxx}`);
+    kc.forEach(c=>edges.push(`M${c.x} ${my} V${c.y}`));
+  });
+  const minX=Math.min(...nodes.map(n=>n.x-n.w/2))-50,maxX=Math.max(...nodes.map(n=>n.x+n.w/2))+50,maxY=Math.max(...nodes.map(n=>n.y+n.h))+70;
+  treeLayout={nodes,edges,couples,pos,minX,width:maxX-minX,height:maxY,maxGen};
+}
+
+function renderTree(){
+  const {nodes,edges,couples}=treeLayout;
+  let h='<g fill="none" stroke="#9ea8a1" stroke-width="1.6" stroke-linecap="round">'+edges.map(d=>'<path d="'+d+'"/>').join('')+'</g>';
+  h+='<g stroke="#c58f55" stroke-width="2.2">'+couples.map(c=>'<line x1="'+c.x1+'" y1="'+c.y+'" x2="'+c.x2+'" y2="'+c.y+'"/><circle cx="'+c.midX+'" cy="'+c.y+'" r="3.2" fill="#fffefa" stroke="#c58f55" stroke-width="1.6"/>').join('')+'</g>';
+  nodes.forEach(n=>{
+    const p=data[n.id];
+    const st=p.sex==='M'?'#2d7fb8':p.sex==='F'?'#d96690':'#8a9691';
+    const bar=p.sex==='M'?'#3b8ec6':p.sex==='F'?'#e3749d':'#8a9691';
+    const bg=n.id===highlightId?'#fff6e3':'#fffefa';
+    const raw=dispName(p);
+    const sub=p.date||(lang==='hy'?p.name:p.nameHy)||(p.aka?p.aka.split(',')[0].trim():'');
+    const sb=sub&&sub!==raw?sub:'';
+    const tip=sb?raw+' — '+sb:raw;
+    const addTabHtml=isAdmin
+      ? '<g class="card-add-tab" data-add-id="'+n.id+'" transform="translate('+(n.w/2)+','+n.h+')"><path d="M-22 0 L-13 15 Q0 20 13 15 L22 0 Z"/><text x="0" y="13.5" text-anchor="middle">+</text></g>'
+      : '';
+    h+='<g class="node-card sex-'+p.sex+(n.id===highlightId?' highlight':'')+'" data-id="'+n.id+'" transform="translate('+(n.x-n.w/2)+','+n.y+')">'+
+      '<title>'+esc(tip)+'</title>'+
+      '<rect class="card-bg" width="'+n.w+'" height="'+n.h+'" rx="11" fill="'+bg+'" stroke="'+st+'" stroke-width="1.8"/>'+
+      '<rect width="5" height="'+(n.h-16)+'" x="6" y="8" rx="2.5" fill="'+bar+'"/>'+
+      '<foreignObject x="0" y="0" width="'+n.w+'" height="'+n.h+'">'+
+        '<div xmlns="http://www.w3.org/1999/xhtml" class="fo-card">'+
+          '<div class="fo-name">'+esc(raw)+'</div>'+
+          (sb?'<div class="fo-sub">'+esc(sb)+'</div>':'')+
+        '</div>'+
+      '</foreignObject>'+
+      addTabHtml+
+    '</g>';
+  });
+  $('tree-vp').innerHTML=h;
+  applyVP();
+}
+function applyVP(){
+  $('tree-vp').setAttribute('transform','translate('+vp.x+','+vp.y+') scale('+vp.scale+')');
+  $('zoom-reset').textContent=Math.round(vp.scale*100)+'%';
+}
+function fitTree(){
+  const st=$('tree-stage'),sw=st.clientWidth||900,sh=st.clientHeight||520;
+  vp.scale=Math.max(0.2,Math.min(1.05,Math.min((sw-40)/treeLayout.width,(sh-40)/treeLayout.height)));
+  vp.x=(sw-treeLayout.width*vp.scale)/2-treeLayout.minX*vp.scale;
+  vp.y=(sh-treeLayout.height*vp.scale)/2;
+  applyVP();
+}
+function focusPerson(id){
+  highlightId=id;renderTree();
+  const c=treeLayout.pos.get(id);if(!c)return;
+  const st=$('tree-stage');vp.scale=Math.max(vp.scale,1);
+  vp.x=(st.clientWidth||900)/2-c.x*vp.scale;vp.y=(st.clientHeight||520)/2-(c.y+c.h/2)*vp.scale;
+  applyVP();
+}
+
+(function initTreeStage(){
+  const st=$('tree-stage');let drag=null;
+  st.addEventListener('pointerdown',e=>{if(e.target.closest('.node-card'))return;drag={sx:e.clientX,sy:e.clientY,vx:vp.x,vy:vp.y};st.classList.add('dragging');st.setPointerCapture(e.pointerId)});
+  st.addEventListener('pointermove',e=>{if(!drag)return;vp.x=drag.vx+(e.clientX-drag.sx);vp.y=drag.vy+(e.clientY-drag.sy);applyVP()});
+  st.addEventListener('pointerup',()=>{drag=null;st.classList.remove('dragging')});
+  st.addEventListener('wheel',e=>{
+    e.preventDefault();const r=st.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+    const ns=Math.min(2.4,Math.max(0.2,vp.scale*(e.deltaY<0?1.12:0.89)));
+    vp.x=mx-(mx-vp.x)*(ns/vp.scale);vp.y=my-(my-vp.y)*(ns/vp.scale);vp.scale=ns;applyVP();
+  },{passive:false});
+  $('tree-vp').onclick=e=>{
+    const addTab=e.target.closest('.card-add-tab');
+    if(addTab&&isAdmin){e.stopPropagation();openAddRelative(+addTab.dataset.addId);return}
+    const c=e.target.closest('.node-card');
+    if(c)openProfile(+c.dataset.id);
+  };
+  $('zoom-in').onclick=()=>{const r=st.getBoundingClientRect(),cx=r.width/2,cy=r.height/2,ns=Math.min(2.4,vp.scale*1.2);vp.x=cx-(cx-vp.x)*(ns/vp.scale);vp.y=cy-(cy-vp.y)*(ns/vp.scale);vp.scale=ns;applyVP()};
+  $('zoom-out').onclick=()=>{const r=st.getBoundingClientRect(),cx=r.width/2,cy=r.height/2,ns=Math.max(0.2,vp.scale/1.2);vp.x=cx-(cx-vp.x)*(ns/vp.scale);vp.y=cy-(cy-vp.y)*(ns/vp.scale);vp.scale=ns;applyVP()};
+  $('zoom-reset').onclick=()=>{const r=st.getBoundingClientRect(),cx=r.width/2,cy=r.height/2,ns=1;vp.x=cx-(cx-vp.x)*(ns/vp.scale);vp.y=cy-(cy-vp.y)*(ns/vp.scale);vp.scale=ns;applyVP()};
+  $('zoom-fit').onclick=fitTree;
+  const inp=$('tree-q'),opts=$('tree-opts');
+  function draw(){
+    const q=inp.value.trim();if(!q){opts.replaceChildren();return}
+    const f=find(q).slice(0,30);
+    opts.innerHTML=f.length?f.map(k=>'<button data-k="'+k+'">'+esc(fullname(k))+'<small>'+esc(note(k))+'</small></button>').join(''):'<p>'+esc(T().nothingFound)+'</p>';
+  }
+  inp.oninput=draw;inp.onfocus=draw;
+  $('tree-q-clear').onclick=()=>{inp.value='';opts.replaceChildren();highlightId=null;renderTree()};
+  opts.onclick=e=>{const b=e.target.closest('button');if(!b)return;inp.value=fullname(+b.dataset.k);opts.replaceChildren();focusPerson(+b.dataset.k)};
+})();
+
+/* =========================================================
+   ALL PEOPLE DIRECTORY (TAB 3)
+   ========================================================= */
+function renderDirectory(){
+  const t=T();
+  const q=$('dir-q').value;
+  const allMatches=find(q);
+  const filtered=dirFilter==='all'?allMatches:allMatches.filter(i=>data[i].sex===dirFilter);
+  const mCount=data.filter(p=>p.sex==='M').length;
+  const fCount=data.filter(p=>p.sex==='F').length;
+  $('dir-stats').textContent=t.dirStats(filtered.length,data.length,mCount,fCount);
+  $('dir-grid').innerHTML=filtered.length
+    ? filtered.map(i=>{
+        const p=data[i],alt=lang==='hy'?p.name:p.nameHy;
+        const pars=p.par.map(j=>dispName(data[j])).join(' + ');
+        return '<button class="dir-card sex-'+p.sex+'" data-id="'+i+'">'+
+          '<div class="dir-card-name">'+esc(fullname(i))+'</div>'+
+          (alt&&alt!==dispName(p)?'<div class="dir-card-alt">'+esc(alt)+'</div>':'')+
+          ((p.date||pars)?'<div class="dir-card-meta">'+esc([p.date,pars].filter(Boolean).join(' · '))+'</div>':'')+
+        '</button>';
+      }).join('')
+    : '<p style="color:var(--muted)">'+esc(t.nothingFound)+'</p>';
+}
+$('dir-q').oninput=renderDirectory;
+$('dir-q-clear').onclick=()=>{$('dir-q').value='';renderDirectory()};
+['all','M','F'].forEach(f=>{
+  $('flt-'+f).onclick=()=>{
+    dirFilter=f;
+    ['all','M','F'].forEach(x=>$('flt-'+x).classList.toggle('active',x===f));
+    renderDirectory();
+  };
+});
+$('dir-grid').onclick=e=>{
+  const c=e.target.closest('.dir-card');
+  if(c)openProfile(+c.dataset.id);
+};
+
+/* =========================================================
+   MODALS: PROFILE, EDIT, DELETE, GEDCOM & SAVE
+   ========================================================= */
+function dialog(title,body){
+  let d=$('dlg');
+  d.innerHTML='<div class="row between"><h2>'+title+'</h2><button id="dismiss" aria-label="Close">×</button></div>'+body;
+  $('dismiss').onclick=()=>d.close();
+  if(!d.open)d.showModal();
+  d.scrollTop=0;
+}
+
+function getSiblings(k){
+  const p=data[k];if(!p||!p.par.length)return [];
+  const sibs=new Set();
+  p.par.forEach(pid=>data[pid]?.kids.forEach(cid=>{if(cid!==k)sibs.add(cid)}));
+  return [...sibs];
+}
+
+function deletePerson(k){
+  if(!isAdmin||!data[k])return;
+  data.splice(k,1);
+  const remap=arr=>arr.filter(x=>x!==k).map(x=>x>k?x-1:x);
+  data.forEach(p=>{p.par=remap(p.par);p.mates=remap(p.mates)});
+  ids=ids.map(x=>x===k?null:(x!==null&&x>k?x-1:x));
+  if(highlightId===k)highlightId=null;
+  else if(highlightId!==null&&highlightId>k)highlightId--;
+  lastFocusId=0;
+  dirty=true;
+  $('dlg').close();
+  reindex();
+  setup();
+  if(activeTab==='tree')renderTree();
+  if(activeTab==='dir')renderDirectory();
+  showAlert(T().deletedMsg,true);
+}
+
+function openProfile(k){
+  const t=T(),p=data[k];if(!p)return;
+  lastFocusId=k;
+  const alt=lang==='hy'?p.name:p.nameHy;
+  const sexLabel=p.sex==='M'?t.sexM:p.sex==='F'?t.sexF:t.sexU;
+  const sibs=getSiblings(k);
+  const chips=arr=>arr.length?'<div class="chips">'+arr.map(id=>'<button class="chip" data-go="'+id+'">'+esc(fullname(id))+'</button>').join('')+'</div>':'<small style="color:var(--muted)">'+esc(t.none)+'</small>';
+
+  const adminBtns=isAdmin
+    ? '<button class="primary" id="pr-add">'+esc(t.addRelativeBtn)+'</button>'+
+      '<button id="pr-edit">'+esc(t.editBtn)+'</button>'+
+      '<button class="danger" id="pr-del">'+esc(t.deleteBtn)+'</button>'
+    : '';
+
+  dialog(esc(fullname(k)),
+    '<p style="color:var(--muted)"><span class="sex-pill sex-'+p.sex+'">'+esc(sexLabel)+'</span>'+(alt&&alt!==dispName(p)?' · '+esc(alt):'')+(p.date?' · '+esc(p.date):'')+(p.aka?'<br>'+esc(p.aka):'')+'</p>'+
+    (p.bio?'<p style="background:#f5f4ed;padding:10px 12px;border-radius:9px;font-size:14px">'+esc(p.bio)+'</p>':'')+
+    '<p><strong>'+esc(t.parents)+':</strong></p>'+chips(p.par)+
+    '<p><strong>'+esc(t.spouses)+':</strong></p>'+chips(p.mates)+
+    (sibs.length?'<p><strong>'+esc(t.siblings)+':</strong></p>'+chips(sibs):'')+
+    '<p><strong>'+esc(t.children)+':</strong></p>'+chips(p.kids)+
+    '<div id="del-confirm-slot"></div>'+
+    '<div class="dlg-actions">'+
+      '<button id="pr-tree">'+esc(t.showOnTree)+'</button>'+
+      '<button id="pr-pick">'+esc(t.pickInSearch)+'</button>'+
+      adminBtns+
+    '</div>'
+  );
+  $('dlg').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openProfile(+b.dataset.go));
+  $('pr-tree').onclick=()=>{$('dlg').close();switchTab('tree');focusPerson(k)};
+  $('pr-pick').onclick=()=>{ids[0]=k;$('dlg').close();switchTab('search');setup()};
+  if(isAdmin){
+    $('pr-add').onclick=()=>{$('dlg').close();openAddRelative(k)};
+    $('pr-edit').onclick=()=>edit(k);
+    $('pr-del').onclick=()=>{
+      $('del-confirm-slot').innerHTML=
+        '<div class="confirm-box"><p>'+esc(t.confirmDeleteQ(fullname(k)))+'</p>'+
+        '<div class="row"><button class="danger" id="cfm-yes">'+esc(t.confirmYes)+'</button><button id="cfm-no">'+esc(t.confirmNo)+'</button></div></div>';
+      $('cfm-yes').onclick=()=>deletePerson(k);
+      $('cfm-no').onclick=()=>$('del-confirm-slot').replaceChildren();
+    };
+  }
+}
+
+$('adm-add').onclick=()=>{
+  if(!isAdmin)return;
+  const target=(highlightId!==null&&data[highlightId])?highlightId:(data[lastFocusId]?lastFocusId:(ids[0]!=null&&data[ids[0]]?ids[0]:0));
+  if(data.length)openAddRelative(target);
+  else edit(0);
+};
+
+/* =========================================================
+   MYHERITAGE-STYLE VISUAL "+ ADD RELATIVE" OVERLAY (ADMIN ONLY)
+   ========================================================= */
+function avatarSVG(sex){
+  if(sex==='F'){
+    return '<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="32" fill="#f2f4f3"/><path d="M21 25c0-7.5 4.8-13 11-13s11 5.5 11 13c0 5.8 2.2 10 3.2 12.2-1.8 1-4 1.6-6.2 1.8l-1-3.2c-2.1 1.4-4.5 2.2-7 2.2s-4.9-.8-7-2.2l-1 3.2c-2.2-.2-4.4-.8-6.2-1.8 1-2.2 3.2-6.4 3.2-12.2z" fill="#cdd4d1"/><circle cx="32" cy="25" r="8.5" fill="#dfe4e2"/><path d="M15 58c1.5-10 8.2-15.5 17-15.5s15.5 5.5 17 15.5" fill="#cdd4d1"/></svg>';
+  }
+  return '<svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="32" fill="#f2f4f3"/><circle cx="32" cy="24" r="9.5" fill="#cdd4d1"/><path d="M14 58c1.6-10.5 8.5-16 18-16s16.4 5.5 18 16" fill="#cdd4d1"/></svg>';
+}
+
+function closeAddRelative(){
+  $('add-rel-overlay').hidden=true;
+  $('add-rel-overlay').replaceChildren();
+  overlayCenterId=null;
+}
+
+function drawOverlayLines(){
+  const stage=document.querySelector('#add-rel-overlay .rel-stage');
+  const svg=document.querySelector('#add-rel-overlay .rel-lines');
+  const center=document.querySelector('#add-rel-overlay .rel-card.center');
+  if(!stage||!svg||!center)return;
+  const sr=stage.getBoundingClientRect();
+  if(!sr.width||!sr.height)return;
+  const rel=el=>{
+    const r=el.getBoundingClientRect();
+    return {l:r.left-sr.left,r:r.right-sr.left,t:r.top-sr.top,b:r.bottom-sr.top,cx:r.left-sr.left+r.width/2,cy:r.top-sr.top+r.height/2};
+  };
+  const c=rel(center),paths=[];
+  const topCards=[...stage.querySelectorAll('.rel-top-row .rel-card')];
+  if(topCards.length){
+    const tc=topCards.map(rel),midY=(Math.max(...tc.map(x=>x.b))+c.t)/2;
+    paths.push(`M ${c.cx} ${c.t} L ${c.cx} ${midY}`);
+    tc.forEach(p=>{
+      const r=Math.min(16,Math.abs(p.cx-c.cx)/2,Math.abs(midY-p.b)/2);
+      if(Math.abs(p.cx-c.cx)<2)paths.push(`M ${c.cx} ${midY} L ${p.cx} ${p.b}`);
+      else{const dir=p.cx>c.cx?1:-1;paths.push(`M ${c.cx} ${midY} L ${p.cx-dir*r} ${midY} Q ${p.cx} ${midY} ${p.cx} ${midY-r} L ${p.cx} ${p.b}`)}
+    });
+  }
+  const leftCards=[...stage.querySelectorAll('.rel-left-col .rel-card')];
+  if(leftCards.length){
+    const lc=leftCards.map(rel),midX=(Math.max(...lc.map(x=>x.r))+c.l)/2;
+    paths.push(`M ${c.l} ${c.cy} L ${midX} ${c.cy}`);
+    lc.forEach(p=>{
+      const dir=p.cy>c.cy?1:-1,r=Math.min(16,Math.abs(midX-p.r)/2,Math.abs(p.cy-c.cy)/2);
+      paths.push(`M ${midX} ${c.cy} L ${midX} ${p.cy-dir*r} Q ${midX} ${p.cy} ${midX-r} ${p.cy} L ${p.r} ${p.cy}`);
+    });
+  }
+  const rightCard=stage.querySelector('.rel-right-col .rel-card');
+  if(rightCard){const rc=rel(rightCard);paths.push(`M ${c.r} ${c.cy} L ${rc.l} ${rc.cy}`)}
+  const botCards=[...stage.querySelectorAll('.rel-bottom-row .rel-card')];
+  if(botCards.length){
+    const bc=botCards.map(rel),midY=(c.b+Math.min(...bc.map(x=>x.t)))/2;
+    paths.push(`M ${c.cx} ${c.b} L ${c.cx} ${midY}`);
+    bc.forEach(p=>{
+      const dir=p.cx>c.cx?1:-1,r=Math.min(16,Math.abs(p.cx-c.cx)/2,Math.abs(p.t-midY)/2);
+      paths.push(`M ${c.cx} ${midY} L ${p.cx-dir*r} ${midY} Q ${p.cx} ${midY} ${p.cx} ${midY+r} L ${p.cx} ${p.t}`);
+    });
+  }
+  svg.setAttribute('viewBox',`0 0 ${sr.width} ${sr.height}`);
+  svg.innerHTML='<g fill="none" stroke="rgba(240,244,242,0.72)" stroke-width="2" stroke-linecap="round">'+paths.map(d=>`<path d="${d}"/>`).join('')+'</g>';
+}
+
+function openAddRelative(centerId){
+  if(!isAdmin)return;
+  const p=data[centerId];if(!p)return;
+  const t=T();
+  lastFocusId=centerId;overlayCenterId=centerId;
+  const hasFather=p.par.some(id=>data[id]?.sex==='M');
+  const hasMother=p.par.some(id=>data[id]?.sex==='F');
+  const needFather=!hasFather&&p.par.length<2;
+  const needMother=!hasMother&&p.par.length<2;
+  const partnerSex=p.sex==='F'?'M':'F';
+  const partnerTitle=p.mates.length?t.addOtherPartner:t.addPartner;
+  const partnerSub=partnerSex==='F'?t.partnerSubF:t.partnerSubM;
+  const centerCls=p.sex==='F'?'female':'male';
+
+  const cardBtn=(rel,sex,title,sub='')=>
+    `<button type="button" class="rel-card action ${sex==='F'?'female':'male'}" data-rel="${rel}">`+
+      `<span class="rel-avatar">${avatarSVG(sex)}</span>`+
+      `<span class="rel-info"><div class="rel-title">${esc(title)}</div>${sub?`<div class="rel-sub">${esc(sub)}</div>`:''}</span>`+
+    `</button>`;
+
+  const ov=$('add-rel-overlay');
+  ov.innerHTML=
+    '<div class="rel-topbar">'+
+      '<div class="rel-switcher">'+
+        '<input id="rel-sw-inp" autocomplete="off" placeholder="'+esc(t.switchCenterPh)+'" value="'+esc(fullname(centerId))+'">'+
+        '<div id="rel-sw-opts" class="options"></div>'+
+      '</div>'+
+      '<div class="rel-top-actions">'+
+        '<button type="button" id="rel-sep">'+esc(t.addSeparateBtn)+'</button>'+
+        '<button type="button" class="rel-close" id="rel-close" aria-label="Close">×</button>'+
+      '</div>'+
+    '</div>'+
+    '<div class="rel-stage-wrap">'+
+      '<div class="rel-stage">'+
+        '<svg class="rel-lines" aria-hidden="true"></svg>'+
+        ((needFather||needMother)?'<div class="rel-top-row">'+(needFather?cardBtn('father','M',t.addFather):'')+(needMother?cardBtn('mother','F',t.addMother):'')+'</div>':'')+
+        '<div class="rel-left-col">'+cardBtn('brother','M',t.addBrother)+cardBtn('sister','F',t.addSister)+'</div>'+
+        '<div class="rel-center-col"><div class="rel-card center '+centerCls+'"><span class="rel-avatar">'+avatarSVG(p.sex)+'</span><span class="rel-info"><div class="rel-title">'+esc(fullname(centerId))+'</div>'+(p.date?'<div class="rel-sub">'+esc(p.date)+'</div>':'')+'</span></div></div>'+
+        '<div class="rel-right-col">'+cardBtn('partner',partnerSex,partnerTitle,partnerSub)+'</div>'+
+        '<div class="rel-bottom-row">'+cardBtn('son','M',t.addSon)+cardBtn('daughter','F',t.addDaughter)+'</div>'+
+      '</div>'+
+    '</div>';
+
+  ov.hidden=false;
+  requestAnimationFrame(drawOverlayLines);
+  $('rel-close').onclick=closeAddRelative;
+  $('rel-sep').onclick=()=>{closeAddRelative();edit(data.length)};
+  ov.onclick=e=>{if(e.target===ov||e.target.classList.contains('rel-stage-wrap'))closeAddRelative()};
+  ov.querySelectorAll('.rel-card.action').forEach(btn=>{btn.onclick=()=>openQuickAdd(centerId,btn.dataset.rel)});
+
+  const swInp=$('rel-sw-inp'),swOpts=$('rel-sw-opts');
+  function drawSw(){
+    const q=swInp.value===fullname(centerId)?'':swInp.value;
+    const f=find(q).slice(0,40);
+    swOpts.innerHTML=f.map(k=>'<button type="button" data-k="'+k+'">'+esc(fullname(k))+'<small>'+esc(note(k))+'</small></button>').join('')||'<p>'+esc(t.nothingFound)+'</p>';
+  }
+  swInp.onfocus=()=>{swInp.select();drawSw()};
+  swInp.oninput=drawSw;
+  swOpts.onclick=e=>{const b=e.target.closest('button');if(b)openAddRelative(+b.dataset.k)};
+}
+
+function openQuickAdd(centerId,relType){
+  if(!isAdmin)return;
+  const t=T(),cp=data[centerId];if(!cp)return;
+  const relMeta={
+    father:{label:t.addFather,sex:'M'},mother:{label:t.addMother,sex:'F'},
+    brother:{label:t.addBrother,sex:'M'},sister:{label:t.addSister,sex:'F'},
+    partner:{label:cp.mates.length?t.addOtherPartner:t.addPartner,sex:cp.sex==='F'?'M':'F'},
+    son:{label:t.addSon,sex:'M'},daughter:{label:t.addDaughter,sex:'F'}
+  }[relType];
+  const isChild=relType==='son'||relType==='daughter';
+  let mateSelect='';
+  if(isChild){
+    const opts='<option value="">'+esc(t.notSpecified)+'</option>'+data.map((r,i)=>i===centerId?'':'<option value="'+i+'">'+esc(fullname(i))+'</option>').join('');
+    mateSelect='<label for="qa-p2">'+esc(t.secondParent)+'</label><select id="qa-p2">'+opts+'</select>';
+  }
+  dialog(esc(t.quickAddFor(relMeta.label,fullname(centerId))),
+    '<div class="group"><div><label for="qa-hy">'+esc(t.lblNameHy)+'</label><input id="qa-hy"></div><div><label for="qa-ru">'+esc(t.lblNameRu)+'</label><input id="qa-ru"></div></div>'+
+    '<div class="group"><div><label for="qa-sx">'+esc(t.lblSex)+'</label><select id="qa-sx"><option value="M">'+esc(t.sexM)+'</option><option value="F">'+esc(t.sexF)+'</option><option value="U">'+esc(t.sexU)+'</option></select></div><div><label for="qa-dt">'+esc(t.lblDate)+'</label><input id="qa-dt"></div></div>'+
+    '<label for="qa-aka">'+esc(t.lblAka)+'</label><input id="qa-aka">'+
+    mateSelect+
+    '<div id="qa-err" class="err"></div>'+
+    '<div class="dlg-actions"><button class="primary" id="qa-ok">'+esc(t.applyBtn)+'</button></div>'
+  );
+  $('qa-sx').value=relMeta.sex;
+  if(isChild&&cp.mates.length)$('qa-p2').value=cp.mates[0];
+  (lang==='hy'?$('qa-hy'):$('qa-ru')).focus();
+  $('qa-ok').onclick=()=>{
+    let name=$('qa-ru').value.trim(),nameHy=$('qa-hy').value.trim();
+    if(!name&&!nameHy){$('qa-err').textContent=t.errEdit;return}
+    if(!name)name=nameHy;if(!nameHy)nameHy=name;
+    const newPerson={name,nameHy,sex:$('qa-sx').value,date:$('qa-dt').value.trim(),aka:$('qa-aka').value.trim(),bio:'',par:[],mates:[]};
+    const newId=data.length;
+    data.push(newPerson);
+    if(relType==='father'||relType==='mother'){
+      if(!cp.par.includes(newId))cp.par.push(newId);
+      if(cp.par.length===2){
+        const other=cp.par.find(x=>x!==newId);
+        if(other!==undefined){
+          if(!data[other].mates.includes(newId))data[other].mates.push(newId);
+          if(!newPerson.mates.includes(other))newPerson.mates.push(other);
+        }
+      }
+    }else if(relType==='brother'||relType==='sister'){
+      if(cp.par.length){newPerson.par=[...cp.par]}
+      else{
+        const phId=data.length;
+        data.push({name:'Родитель ('+cp.name+')',nameHy:'Ծնող ('+(cp.nameHy||cp.name)+')',sex:'U',date:'',aka:'',bio:'',par:[],mates:[]});
+        cp.par.push(phId);newPerson.par.push(phId);
+      }
+    }else if(relType==='partner'){
+      if(!cp.mates.includes(newId))cp.mates.push(newId);
+      if(!newPerson.mates.includes(centerId))newPerson.mates.push(centerId);
+    }else if(isChild){
+      newPerson.par.push(centerId);
+      const p2=$('qa-p2').value;
+      if(p2!==''&&!newPerson.par.includes(+p2))newPerson.par.push(+p2);
+    }
+    $('dlg').close();closeAddRelative();dirty=true;lastFocusId=newId;
+    reindex();setup();
+    if(activeTab==='tree')focusPerson(newId);
+    if(activeTab==='dir')renderDirectory();
+    showAlert(t.relAddedMsg,true);
+  };
+}
+
+window.addEventListener('resize',()=>{if(!$('add-rel-overlay').hidden)drawOverlayLines()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('add-rel-overlay').hidden&&!$('dlg').open)closeAddRelative()});
+
+function edit(k){
+  if(!isAdmin)return;
+  const t=T(),own=data[k],p=own||{name:'',nameHy:'',sex:'M',date:'',aka:'',bio:'',par:[],mates:[]};
+  let options='<option value="">'+esc(t.notSpecified)+'</option>'+data.map((r,i)=>i===k?'':'<option value="'+i+'">'+esc(fullname(i))+(r.date?' · '+esc(r.date):'')+'</option>').join('');
+  dialog(esc(own?t.editTitle:t.addTitle),
+    '<p>'+esc(t.editSub)+'</p>'+
+    '<div class="group"><div><label for="nmhy">'+esc(t.lblNameHy)+'</label><input id="nmhy"></div><div><label for="nm">'+esc(t.lblNameRu)+'</label><input id="nm"></div></div>'+
+    '<div class="group"><div><label for="sx">'+esc(t.lblSex)+'</label><select id="sx"><option value="U">'+esc(t.sexU)+'</option><option value="M">'+esc(t.sexM)+'</option><option value="F">'+esc(t.sexF)+'</option></select></div><div><label for="dt">'+esc(t.lblDate)+'</label><input id="dt"></div></div>'+
+    '<label for="aka">'+esc(t.lblAka)+'</label><input id="aka">'+
+    '<label for="bio">'+esc(t.lblBio)+'</label><textarea id="bio" rows="2"></textarea>'+
+    '<div class="group"><div><label for="r0">'+esc(t.lblPar1)+'</label><select class="par" id="r0">'+options+'</select></div><div><label for="r1">'+esc(t.lblPar2)+'</label><select class="par" id="r1">'+options+'</select></div></div>'+
+    '<label for="mt">'+esc(t.lblMate)+'</label><select id="mt">'+options+'</select>'+
+    '<div id="check" class="err"></div><div class="dlg-actions"><button class="primary" id="ok">'+esc(t.applyBtn)+'</button></div>'
+  );
+  $('nmhy').value=p.nameHy||'';$('nm').value=p.name||'';$('sx').value=p.sex||'U';$('dt').value=p.date||'';$('aka').value=p.aka||'';$('bio').value=p.bio||'';
+  if(p.par[0]!==undefined)$('r0').value=p.par[0];
+  if(p.par[1]!==undefined)$('r1').value=p.par[1];
+  if(p.mates[0]!==undefined)$('mt').value=p.mates[0];
+  $('ok').onclick=()=>{
+    let par=[...document.querySelectorAll('.par')].filter(s=>s.value!=='').map(s=>+s.value);
+    let mates=$('mt').value!==''?[+$('mt').value]:[];
+    let name=$('nm').value.trim(),nameHy=$('nmhy').value.trim();
+    if((!name&&!nameHy)||new Set(par).size!==par.length||par.some(j=>own&&chain(j).has(k))){
+      $('check').textContent=t.errEdit;return;
+    }
+    if(!name)name=nameHy;if(!nameHy)nameHy=name;
+    if(own)data[k].mates.forEach(m=>{if(!mates.includes(m)&&data[m])data[m].mates=data[m].mates.filter(x=>x!==k)});
+    data[k]={name,nameHy,sex:$('sx').value,date:$('dt').value.trim(),aka:$('aka').value.trim(),bio:$('bio').value.trim(),par,mates};
+    $('dlg').close();dirty=true;reindex();setup();
+    if(activeTab==='tree')renderTree();
+    if(activeTab==='dir')renderDirectory();
+    showAlert(t.savedEdit,true);
+  };
+}
+
+function parseGed(t){
+  if(/^\s*0\s+HEAD/m.test(t)===false&&!/^0\s+@[^@]+@\s+INDI/m.test(t))throw Error('GEDCOM (.ged)');
+  let persons=[],families=[],map=new Map(),who=null,fam=null,tag='';
+  for(let line of t.replace(/^\uFEFF/,'').split(/\r\n|\n|\r/)){
+    let m=line.trim().match(/^(\d+)\s+(?:(@[^@]+@)\s+)?(\S+)(?:\s+(.*))?$/);if(!m)continue;
+    let [,lvl,id,key,v='']=m;
+    if(lvl==='0'){tag='';who=fam=null;if(key==='INDI'&&id){map.set(id,persons.length);persons.push(who={id,names:[],sex:'U',extra:[],par:[],mates:[],family:[]})}else if(key==='FAM'&&id)families.push(fam={id,adults:[],kids:[]});continue}
+    if(lvl==='1')tag=key;
+    if(fam&&lvl==='1'){if(key==='HUSB'||key==='WIFE')fam.adults.push(v);else if(key==='CHIL')fam.kids.push(v)}
+    if(!who)continue;
+    if(lvl==='1'){if(key==='NAME')who.names.push(v.replaceAll('/',' ').replace(/\s+/g,' ').trim());if(key==='SEX'&&['M','F'].includes(v))who.sex=v;if(key==='FAMC')who.family.push(v);if(['NICK','_AKA','ALIA'].includes(key)&&!v.startsWith('@'))who.extra.push(v)}
+    if(lvl==='2'){if(tag==='NAME'&&['GIVN','SURN','NICK','_MARNM'].includes(key))who.extra.push(v);if(['BIRT','DEAT'].includes(tag)){if(key==='DATE')who[tag]=v;if(key==='PLAC')who.extra.push(v)}}
+  }
+  if(!persons.length)throw Error('INDI not found');
+  let fm=new Map(families.map(f=>[f.id,f]));for(let p of persons)for(let f of p.family)fm.get(f)?.kids.push(p.id);
+  const indexes=a=>[...new Set(a.map(x=>map.get(x)).filter(x=>x!==undefined))];
+  for(let f of families){let adults=indexes(f.adults);for(let j of adults)persons[j].mates.push(...adults.filter(i=>i!==j));for(let j of indexes(f.kids))persons[j].par.push(...adults)}
+  return persons.map((p,i)=>{
+    let nm=p.names[0]||p.extra.join(' ')||'№'+(i+1);
+    return {name:nm,nameHy:nm,sex:p.sex,date:[p.BIRT,p.DEAT].filter(Boolean).join(' – '),aka:[...new Set([...p.names.slice(1),...p.extra])].join(', '),bio:'',par:[...new Set(p.par)],mates:[...new Set(p.mates)]};
+  });
+}
+
+function buildGed(){
+  const lines=['0 HEAD','1 SOUR DamrchoncTree','1 GEDC','2 VERS 5.5.1','2 FORM LINEAGE-LINKED','1 CHAR UTF-8'];
+  const fams=new Map(),fk=(a,b)=>[a,b].filter(x=>x!==undefined).sort((x,y)=>x-y).join('_');
+  data.forEach((p,i)=>p.mates.forEach(m=>{const k=fk(i,m);if(!fams.has(k))fams.set(k,{id:'@F'+(fams.size+1)+'@',adults:[i,m].sort((x,y)=>x-y),kids:[]})}));
+  data.forEach((p,i)=>{if(!p.par.length)return;const k=fk(p.par[0],p.par[1]);if(!fams.has(k))fams.set(k,{id:'@F'+(fams.size+1)+'@',adults:[...p.par].sort((x,y)=>x-y),kids:[]});fams.get(k).kids.push(i)});
+  data.forEach((p,i)=>{
+    lines.push('0 @I'+(i+1)+'@ INDI','1 NAME '+dispName(p));
+    if(p.sex==='M'||p.sex==='F')lines.push('1 SEX '+p.sex);
+    const notes=[lang==='hy'?p.name:p.nameHy,p.aka,p.bio].filter(Boolean).join(', ');
+    if(notes)lines.push('1 NOTE '+notes);
+    if(p.date){lines.push('1 BIRT','2 DATE '+p.date)}
+  });
+  fams.forEach(f=>{lines.push('0 '+f.id+' FAM');f.adults.forEach(a=>lines.push('1 '+(data[a].sex==='F'?'WIFE':'HUSB')+' @I'+(a+1)+'@'));f.kids.forEach(c=>lines.push('1 CHIL @I'+(c+1)+'@'))});
+  lines.push('0 TRLR');return lines.join('\r\n');
+}
+
+$('adm-gedcom').onclick=()=>{
+  if(!isAdmin)return;
+  const t=T();
+  dialog(esc(t.gedTitle),
+    '<div class="ged-box">'+
+      '<div class="ged-card"><div><h3>'+esc(t.gedImpTitle)+'</h3><p>'+esc(t.gedImpDesc)+'</p></div><button class="primary" id="ged-imp">'+esc(t.gedImpBtn)+'</button></div>'+
+      '<div class="ged-card"><div><h3>'+esc(t.gedExpTitle)+'</h3><p>'+esc(t.gedExpDesc)+'</p></div><button id="ged-exp">'+esc(t.gedExpBtn)+'</button></div>'+
+    '</div>'
+  );
+  $('ged-imp').onclick=()=>{$('dlg').close();$('file').click()};
+  $('ged-exp').onclick=()=>{
+    let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buildGed()],{type:'text/plain;charset=utf-8'}));
+    a.download='Damrchonc-'+new Date().toISOString().slice(0,10)+'.ged';a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),20000);
+    $('dlg').close();
+    showAlert(t.gedExported,true);
+  };
+};
+
+$('file').onchange=async e=>{
+  if(!isAdmin)return;
+  const t=T();
+  let f=e.target.files[0];if(!f)return;e.target.value='';
+  try{
+    let bytes=new Uint8Array(await f.arrayBuffer()),text=new TextDecoder(bytes[0]===255?'utf-16le':bytes[0]===254?'utf-16be':'utf-8',{fatal:true}).decode(bytes),next=parseGed(text);
+    dialog(esc(t.openTreeTitle),'<p>'+esc(f.name)+' · '+esc(t.peopleCount(next.length))+'</p><p>'+esc(t.openTreeDesc)+'</p><div class="dlg-actions"><button class="primary" id="open">'+esc(t.openTreeBtn)+'</button></div>');
+    $('open').onclick=()=>{data=next;ids=[0,Math.min(1,data.length-1),Math.min(2,data.length-1)];dirty=false;highlightId=null;$('dlg').close();reindex();setup();if(activeTab==='tree'){renderTree();fitTree()}if(activeTab==='dir')renderDirectory()};
+  }catch(err){showAlert('GEDCOM error: '+err.message)}
+};
+
+$('adm-save').onclick=()=>{
+  if(!isAdmin)return;
+  let html=document.documentElement.cloneNode(true);
+  html.setAttribute('lang','hy');
+  for(let id of ['result','alert','dlg','src','tree-vp','add-rel-overlay','dir-grid','dir-stats']){
+    const el=html.querySelector('#'+id);if(el)el.textContent='';
+  }
+  html.querySelector('#add-rel-overlay').hidden=true;
+  html.querySelector('#admin-bar').hidden=true;
+  html.querySelector('#view-search').hidden=false;
+  html.querySelector('#view-tree').hidden=true;
+  html.querySelector('#view-dir').hidden=true;
+  html.querySelectorAll('.pick').forEach(el=>el.remove());
+  // Always export with Armenian default (lang:'hy') and updated passHash; Viewer mode is always default on load
+  html.querySelector('#seed').textContent=JSON.stringify({
+    lang:'hy',
+    source,
+    passHash,
+    ids,
+    data:data.map(({key,kids,...p})=>p)
+  }).replaceAll('<','\\u003c');
+  let a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['<!doctype html>\n'+html.outerHTML],{type:'text/html;charset=utf-8'}));
+  a.download='index.html';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  dirty=false;
+  showAlert(T().htmlSaved,true);
+};
+
+$('how').onclick=()=>dialog(esc(T().howTitle),T().howHtml);
+
+function switchTab(tab){
+  activeTab=tab;
+  $('view-search').hidden=tab!=='search';
+  $('view-tree').hidden=tab!=='tree';
+  $('view-dir').hidden=tab!=='dir';
+  $('tab-search').classList.toggle('active',tab==='search');
+  $('tab-tree').classList.toggle('active',tab==='tree');
+  $('tab-dir').classList.toggle('active',tab==='dir');
+  applyLangUI();
+  if(tab==='tree'){renderTree();fitTree()}
+  if(tab==='dir')renderDirectory();
+}
+$('tab-search').onclick=()=>switchTab('search');
+$('tab-tree').onclick=()=>switchTab('tree');
+$('tab-dir').onclick=()=>switchTab('dir');
+
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+applyLangUI();
+reindex();
+setup();
+</script>
+</body>
+</html>
